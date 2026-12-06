@@ -14,3 +14,5 @@ __pycache__/
 
 # Modèles BERT fine-tunés (lourds) : ils vont dans le Drive
 models/
+# Fichiers cachés de macOS
+.DS_Store
