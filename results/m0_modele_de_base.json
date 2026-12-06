@@ -1,0 +1,27 @@
+{
+  "reference_naive": {
+    "mae": 0.5391279069767442,
+    "rmse": 0.7066737512442884,
+    "r2": -0.003791314598449169
+  },
+  "modele": "M0 - modèle de base (Kaggle)",
+  "n_variables": 90,
+  "reglage_retenu": {
+    "learning_rate": 0.05,
+    "max_leaf_nodes": 31,
+    "min_samples_leaf": 20
+  },
+  "cv_mae_moyenne": 0.3451934108705976,
+  "cv_mae_ecart_type": 0.0076309751712906665,
+  "cv_mae_par_bloc": [
+    0.3511992438571048,
+    0.35374194603786413,
+    0.348255059316208,
+    0.33342941582050684,
+    0.33934138932130425
+  ],
+  "train_mae": 0.26927929116849697,
+  "validation_mae": 0.33772514502215684,
+  "validation_rmse": 0.4335447134997902,
+  "validation_r2": 0.6221901266472731
+}

@@ -1,0 +1,16 @@
+pandas>=2.0
+numpy
+scikit-learn>=1.3
+matplotlib
+seaborn
+requests
+beautifulsoup4
+nltk
+gensim
+sentence-transformers
+transformers
+datasets
+torch
+networkx
+scikit-network
+kagglehub
