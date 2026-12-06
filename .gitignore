@@ -1,0 +1,16 @@
+# Règle du cours de Data Science (ch. 2.4) : jamais de données dans le dépôt.
+# Le dépôt contient le CODE qui va chercher les données, pas les DONNÉES.
+data/**
+!data/README.md
+*.csv
+*.parquet
+*.xlsx
+*.pkl
+
+# Python / Jupyter
+__pycache__/
+.ipynb_checkpoints/
+*.pyc
+
+# Modèles BERT fine-tunés (lourds) : ils vont dans le Drive
+models/
