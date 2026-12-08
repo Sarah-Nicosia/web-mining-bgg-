@@ -14,8 +14,7 @@ import requests
 from bs4 import BeautifulSoup
 
 # Wikimedia demande un User-Agent qui identifie le projet et donne un contact.
-# 👉 Mettez une vraie adresse e-mail de votre groupe.
-HEADERS = {"User-Agent": "MLSMM2153-WebMining-student-project/1.0 (contact: VOTRE-EMAIL@student.uclouvain.be)"}
+HEADERS = {"User-Agent": "MLSMM2153-WebMining-student-project/1.0 (contact: sarah.nicosia@student.uclouvain.be)"}
 
 SPARQL_URL = "https://query.wikidata.org/sparql"
 WIKI_BASE = "https://en.wikipedia.org/wiki/"
@@ -113,11 +112,21 @@ def normalize_link(href):
     return None
 
 
-def is_heading(tag):
-    """Titre de section (h2), dans l'ancien et le nouveau format de Wikipedia."""
-    if tag.name == "h2":
-        return True
-    return tag.name == "div" and "mw-heading2" in (tag.get("class") or [])
+# Zones de la page qui ne font pas partie du texte de l'article
+CLASSES_IGNOREES = {"navbox", "reflist", "references", "mw-references-wrap", "hatnote", "thumb",
+                    "sidebar", "metadata", "infobox", "toc", "noprint", "shortdescription"}
+
+
+def _a_ignorer(tag, content):
+    """Vrai si le bloc est dans une zone hors texte (tableau, encadré, liste imbriquée...)."""
+    for parent in tag.parents:
+        if parent is content:
+            return False
+        if parent.name in ("table", "figure", "li", "blockquote") or parent.get("id") == "toc":
+            return True
+        if CLASSES_IGNOREES & set(parent.get("class") or []):
+            return True
+    return False
 
 
 def section_kind(name):
@@ -153,34 +162,40 @@ def parse_infobox(soup):
 
 def parse_article(html):
     """Extrait d'une page Wikipedia : le texte par section, les liens internes,
-    et les auteurs/éditeurs de l'infobox."""
-    soup = BeautifulSoup(html, "html.parser")
-    content = soup.select_one("#mw-content-text .mw-parser-output") or soup
+    et les auteurs/éditeurs de l'infobox.
 
-    # On retire les notes de bas de page [1], [2] et les liens « [edit] »
-    for junk in content.select("sup.reference, span.mw-editsection"):
+    On parcourt les titres de section (h2) et les blocs de texte (p, ul, ol)
+    dans l'ordre de lecture, QUEL QUE SOIT leur niveau d'imbrication. C'est
+    important : depuis 2025, Wikipedia range chaque section dans une balise
+    <section>, et les paragraphes ne sont plus directement sous le contenu.
+    """
+    soup = BeautifulSoup(html, "html.parser")
+    content = (soup.select_one("#mw-content-text .mw-parser-output")
+               or soup.select_one("#mw-content-text") or soup.body or soup)
+
+    # On retire ce qui n'est pas du texte : notes [1], liens [edit], styles, scripts
+    for junk in content.select("sup.reference, span.mw-editsection, style, script"):
         junk.decompose()
 
     sections = {"Introduction": []}
     current = "Introduction"
     links = []
-    for tag in content.children:
-        if not getattr(tag, "name", None):
+    for tag in content.find_all(["h2", "p", "ul", "ol"]):
+        if _a_ignorer(tag, content):
             continue
-        if is_heading(tag):
+        if tag.name == "h2":
             current = tag.get_text(" ", strip=True)
             sections.setdefault(current, [])
             continue
         if section_kind(current) == "skip":
             continue
-        if tag.name in ("p", "ul", "ol"):
-            text = re.sub(r"\s+([.,;:!?)])", r"\1", tag.get_text(" ", strip=True))  # "jeu ." -> "jeu."
-            if text:
-                sections[current].append(text)
-            for a in tag.find_all("a", href=True):
-                target = normalize_link(a["href"])
-                if target:
-                    links.append(target)
+        text = re.sub(r"\s+([.,;:!?)])", r"\1", tag.get_text(" ", strip=True))  # "jeu ." -> "jeu."
+        if text:
+            sections[current].append(text)
+        for a in tag.find_all("a", href=True):
+            target = normalize_link(a["href"])
+            if target:
+                links.append(target)
 
     sections = {name: " ".join(parts) for name, parts in sections.items() if parts}
     description = " ".join(t for n, t in sections.items() if section_kind(n) == "description")
