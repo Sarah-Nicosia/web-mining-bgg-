@@ -1,0 +1,108 @@
+{
+  "modele": "M2 - M0 + Doc2Vec",
+  "n_variables": 190,
+  "reglage_retenu": {
+    "learning_rate": 0.1,
+    "max_leaf_nodes": 15,
+    "min_samples_leaf": 20
+  },
+  "cv_mae_moyenne": 0.34426040416585424,
+  "cv_mae_ecart_type": 0.005180666295874936,
+  "cv_mae_par_bloc": [
+    0.3462479162614691,
+    0.34786751444144587,
+    0.34664099122537456,
+    0.3339575049207145,
+    0.3465880939802673
+  ],
+  "train_mae": 0.2551393917031158,
+  "validation_mae": 0.3208012999873144,
+  "validation_rmse": 0.41620291953361055,
+  "validation_r2": 0.6518104297970739,
+  "variante": "PV-DM",
+  "dimensions": 100,
+  "min_count": 5,
+  "epochs": 40,
+  "essais": [
+    {
+      "variante": "PV-DBOW",
+      "dm": 0,
+      "dimensions": 20,
+      "cv_mae": 0.34344799053774666,
+      "cv_ecart_type": 0.004131313717850988,
+      "validation_mae": 0.3292182413706384,
+      "validation_mae_avec_texte": 0.35383311085707303
+    },
+    {
+      "variante": "PV-DBOW",
+      "dm": 0,
+      "dimensions": 50,
+      "cv_mae": 0.3433892292211136,
+      "cv_ecart_type": 0.008403249757125995,
+      "validation_mae": 0.3276598151221623,
+      "validation_mae_avec_texte": 0.343753484378351
+    },
+    {
+      "variante": "PV-DBOW",
+      "dm": 0,
+      "dimensions": 100,
+      "cv_mae": 0.34330644740439126,
+      "cv_ecart_type": 0.006399180932973933,
+      "validation_mae": 0.3226906359848184,
+      "validation_mae_avec_texte": 0.339317189554203
+    },
+    {
+      "variante": "PV-DM",
+      "dm": 1,
+      "dimensions": 20,
+      "cv_mae": 0.3417844790474335,
+      "cv_ecart_type": 0.005946085889914309,
+      "validation_mae": 0.3288776513615781,
+      "validation_mae_avec_texte": 0.33814444717549597
+    },
+    {
+      "variante": "PV-DM",
+      "dm": 1,
+      "dimensions": 50,
+      "cv_mae": 0.34308277074615107,
+      "cv_ecart_type": 0.006680851189066226,
+      "validation_mae": 0.3320996078679888,
+      "validation_mae_avec_texte": 0.358580750261115
+    },
+    {
+      "variante": "PV-DM",
+      "dm": 1,
+      "dimensions": 100,
+      "cv_mae": 0.34426040416585424,
+      "cv_ecart_type": 0.005180666295874936,
+      "validation_mae": 0.3208012999873144,
+      "validation_mae_avec_texte": 0.33105943615677885
+    }
+  ],
+  "comparaison_par_groupe": [
+    {
+      "groupe": "tous les jeux",
+      "nb_jeux": 688,
+      "MAE M0": 0.3343001728682098,
+      "MAE M2": 0.3208012999873144,
+      "gain": 0.013498872880895407,
+      "gain (%)": 4.037949715992827
+    },
+    {
+      "groupe": "avec texte",
+      "nb_jeux": 127,
+      "MAE M0": 0.3731773511522004,
+      "MAE M2": 0.33105943615677885,
+      "gain": 0.04211791499542156,
+      "gain (%)": 11.286299896116622
+    },
+    {
+      "groupe": "avec texte, sans rééditions",
+      "nb_jeux": 119,
+      "MAE M0": 0.38251855061651036,
+      "MAE M2": 0.3378017918242291,
+      "gain": 0.044716758792281264,
+      "gain (%)": 11.690088943454024
+    }
+  ]
+}
