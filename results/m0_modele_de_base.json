@@ -7,21 +7,21 @@
   "modele": "M0 - modèle de base (Kaggle)",
   "n_variables": 90,
   "reglage_retenu": {
-    "learning_rate": 0.05,
-    "max_leaf_nodes": 31,
+    "learning_rate": 0.1,
+    "max_leaf_nodes": 15,
     "min_samples_leaf": 20
   },
-  "cv_mae_moyenne": 0.3451934108705976,
-  "cv_mae_ecart_type": 0.0076309751712906665,
+  "cv_mae_moyenne": 0.34560252387402196,
+  "cv_mae_ecart_type": 0.00663615051106685,
   "cv_mae_par_bloc": [
-    0.3511992438571048,
-    0.35374194603786413,
-    0.348255059316208,
-    0.33342941582050684,
-    0.33934138932130425
+    0.34866905183236946,
+    0.351246871275679,
+    0.3452630653764262,
+    0.332938175383703,
+    0.3498954555019321
   ],
-  "train_mae": 0.26927929116849697,
-  "validation_mae": 0.33772514502215684,
-  "validation_rmse": 0.4335447134997902,
-  "validation_r2": 0.6221901266472731
+  "train_mae": 0.2776009191710687,
+  "validation_mae": 0.3343001728682098,
+  "validation_rmse": 0.4272068676904392,
+  "validation_r2": 0.6331555401059606
 }
