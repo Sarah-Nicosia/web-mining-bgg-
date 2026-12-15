@@ -4,7 +4,7 @@ Fonctions partagées par tous les notebooks du projet.
 Pourquoi un fichier commun ?
 La consigne demande de comparer le modèle de base et le modèle enrichi
 « toutes choses égales par ailleurs » : même nettoyage, même découpage,
-même algorithme, même réglage des hyperparamètres, même métrique.
+même algorithme, même métrique.
 En mettant tout cela ici, chaque notebook appelle EXACTEMENT le même code :
 seules les variables (X) changent d'un modèle à l'autre.
 
@@ -14,6 +14,11 @@ Le protocole suit le cours de Data Science (MLSMM2151, chapitres 4 et 5) :
 - une référence naïve (la médiane) avant tout modèle ;
 - la validation croisée, annoncée avec sa moyenne ET son écart-type ;
 - un écart plus petit que cette dispersion n'est pas une amélioration.
+
+Le modèle de base suit l'ordre conseillé au chapitre 6 du cours : d'abord la
+baseline (la médiane), puis un modèle linéaire, simple et lisible. M0 est
+une régression linéaire ; une Random Forest et XGBoost servent seulement à
+situer ce choix (notebook 01).
 """
 
 from pathlib import Path
@@ -21,9 +26,14 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from sklearn.dummy import DummyRegressor
-from sklearn.ensemble import HistGradientBoostingRegressor
+from sklearn.ensemble import RandomForestRegressor
+from sklearn.impute import SimpleImputer
+from sklearn.linear_model import LinearRegression
 from sklearn.metrics import mean_absolute_error, r2_score, root_mean_squared_error
-from sklearn.model_selection import GridSearchCV, KFold, train_test_split
+from sklearn.model_selection import KFold, cross_validate, train_test_split
+from sklearn.pipeline import make_pipeline
+from sklearn.feature_selection import VarianceThreshold
+from sklearn.preprocessing import StandardScaler
 
 # --------------------------------------------------------------------------
 # Constantes du protocole (à ne JAMAIS changer entre modèle de base et enrichi)
@@ -42,12 +52,8 @@ TARGET = "rating_average"
 # La RMSE et le R² sont donnés à côté, jamais à sa place.
 SCORING = "neg_mean_absolute_error"
 
-# Grille d'hyperparamètres, identique pour tous les modèles
-PARAM_GRID = {
-    "learning_rate": [0.05, 0.1],
-    "max_leaf_nodes": [15, 31],
-    "min_samples_leaf": [20, 50],
-}
+# Le modèle utilisé pour TOUTES les comparaisons (M0 et modèles enrichis)
+MODELE = "regression_lineaire"
 
 # Colonnes retirées car elles « trichent » (fuite de données)
 LEAKY_COLUMNS = [
@@ -194,37 +200,53 @@ def reference_naive(y_train, y_val):
     return metriques(y_val, naive.predict(np.zeros((len(y_val), 1))))
 
 
-def entrainer_et_valider(X_train, y_train, X_val, y_val, nom):
-    """Règle le modèle par validation croisée sur l'entraînement, puis le
-    mesure sur la validation. Le test n'est PAS utilisé ici.
+def creer_modele(nom=MODELE):
+    """Crée un modèle non entraîné.
+
+    - "regression_lineaire" (M0 et tous les modèles enrichis) : les valeurs
+      manquantes sont remplacées par la médiane de l'entraînement, les
+      variables sont mises à l'échelle, puis une régression linéaire ;
+    - "random_forest" et "xgboost" : seulement pour situer M0 (notebook 01),
+      avec les réglages du chapitre 6 du cours.
+    """
+    if nom == "regression_lineaire":
+        return make_pipeline(SimpleImputer(strategy="median", keep_empty_features=True),
+                             VarianceThreshold(1e-10),  # retire les colonnes constantes
+                             StandardScaler(), LinearRegression())
+    if nom == "random_forest":
+        return make_pipeline(SimpleImputer(strategy="median", keep_empty_features=True),
+                             RandomForestRegressor(n_estimators=200, random_state=SEED, n_jobs=-1))
+    if nom == "xgboost":
+        from xgboost import XGBRegressor
+        return XGBRegressor(n_estimators=300, learning_rate=0.05, max_depth=4, random_state=SEED)
+    raise ValueError(f"Modèle inconnu : {nom}")
+
+
+def entrainer_et_valider(X_train, y_train, X_val, y_val, nom, modele=MODELE):
+    """Mesure le modèle par validation croisée à 5 blocs sur l'entraînement,
+    puis l'entraîne sur tout l'entraînement et le mesure sur la validation.
+    Le test n'est PAS utilisé ici.
 
     Renvoie un dictionnaire de résultats et le modèle entraîné.
     """
     blocs = KFold(n_splits=N_BLOCS, shuffle=True, random_state=SEED)
-    recherche = GridSearchCV(
-        HistGradientBoostingRegressor(random_state=SEED),
-        PARAM_GRID,
-        cv=blocs,
-        scoring=SCORING,
-        n_jobs=-1,
-    )
-    recherche.fit(X_train, y_train)
+    cv = cross_validate(creer_modele(modele), X_train, y_train, cv=blocs, scoring=SCORING)
+    mae_par_bloc = [float(-score) for score in cv["test_score"]]
 
-    meilleur = recherche.best_index_
-    mae_par_bloc = [-recherche.cv_results_[f"split{k}_test_score"][meilleur] for k in range(N_BLOCS)]
-    modele = recherche.best_estimator_
+    estimateur = creer_modele(modele).fit(X_train, y_train)
 
     resultats = {
         "modele": nom,
+        "algorithme": modele,
         "n_variables": X_train.shape[1],
-        "reglage_retenu": recherche.best_params_,
+        "reglage_retenu": modele,
         "cv_mae_moyenne": float(np.mean(mae_par_bloc)),
         "cv_mae_ecart_type": float(np.std(mae_par_bloc)),
         "cv_mae_par_bloc": mae_par_bloc,
-        "train_mae": metriques(y_train, modele.predict(X_train))["mae"],
-        **{f"validation_{k}": v for k, v in metriques(y_val, modele.predict(X_val)).items()},
+        "train_mae": metriques(y_train, estimateur.predict(X_train))["mae"],
+        **{f"validation_{k}": v for k, v in metriques(y_val, estimateur.predict(X_val)).items()},
     }
-    return resultats, modele
+    return resultats, estimateur
 
 
 def evaluer_sur_test(modele, X_test, y_test, nom):
