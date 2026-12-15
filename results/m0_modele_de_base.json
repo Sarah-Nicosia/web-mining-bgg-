@@ -1,28 +1,24 @@
-
 {
   "reference_naive": {
     "mae": 0.5391279069767442,
     "rmse": 0.7066737512442884,
     "r2": -0.003791314598449169
   },
-  "modele": "M0 - modèle de base (Kaggle)",
+  "modele": "M0 - régression linéaire (Kaggle)",
+  "algorithme": "regression_lineaire",
   "n_variables": 90,
-  "reglage_retenu": {
-    "learning_rate": 0.1,
-    "max_leaf_nodes": 15,
-    "min_samples_leaf": 20
-  },
-  "cv_mae_moyenne": 0.34560252387402196,
-  "cv_mae_ecart_type": 0.00663615051106685,
+  "reglage_retenu": "regression_lineaire",
+  "cv_mae_moyenne": 0.4076672700657841,
+  "cv_mae_ecart_type": 0.011286318972766295,
   "cv_mae_par_bloc": [
-    0.34866905183236946,
-    0.351246871275679,
-    0.3452630653764262,
-    0.332938175383703,
-    0.3498954555019321
+    0.4019998663460277,
+    0.4128935702741833,
+    0.41126229214123017,
+    0.3893634832885645,
+    0.4228171382789151
   ],
-  "train_mae": 0.2776009191710687,
-  "validation_mae": 0.3343001728682098,
-  "validation_rmse": 0.4272068676904392,
-  "validation_r2": 0.6331555401059606
+  "train_mae": 0.3920210655219792,
+  "validation_mae": 0.39851500959204916,
+  "validation_rmse": 0.5162904707494007,
+  "validation_r2": 0.46421107552720475
 }
