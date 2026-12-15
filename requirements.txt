@@ -1,6 +1,20 @@
+# Dépendances du projet (cours de Data Science, chapitre 2.2 : pouvoir réinstaller
+# le même environnement).
+#
+# Bornes minimales imposées par le code :
+#   - scikit-learn >= 1.4 : src/bgg.py importe root_mean_squared_error, qui n'existe
+#     pas en 1.3 (avec l'ancienne borne >= 1.3, « import bgg » pouvait échouer) ;
+#   - scipy >= 1.7 : les notebooks 02, 02b et 02c utilisent scipy.stats.binomtest
+#     (intervalles de confiance exacts des contrôles manuels).
+#
+# Avant le rendu, remplacez ces bornes par les versions EXACTES de la session Colab
+# qui a produit les résultats. Dans une cellule Colab :
+#   !pip freeze | grep -i -E "pandas|numpy|scipy|scikit-learn|xgboost|nltk|requests|beautifulsoup4|kagglehub|gensim|networkx"
+# puis recopiez ici les lignes obtenues (paquet==version).
 pandas>=2.0
 numpy
-scikit-learn>=1.3
+scipy>=1.7
+scikit-learn>=1.4
 xgboost
 matplotlib
 seaborn
