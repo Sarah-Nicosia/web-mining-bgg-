@@ -57,7 +57,7 @@ Il suit le cours de Data Science (MLSMM2151, chapitres 4 et 5).
 | Étape | Notebook | Statut | Résultat (validation) |
 |---|---|---|---|
 | Référence naïve (médiane) | 01 | ✅ | MAE 0,539 |
-| 1. Modèle de base M0 (Kaggle) | 01 | ✅ | MAE 0,334 (CV 0,346 ± 0,007), R² 0,63 |
+| 1. Modèle de base M0 (Kaggle, régression linéaire) | 01 | ✅ | MAE 0,399 (CV 0,408 ± 0,011), R² 0,46 |
 | 2. Collecte Wikidata + Wikipedia | 02 | ✅ code prêt, à exécuter sur Colab | couverture à mesurer |
 | 3a. Prétraitement commun + TF-IDF (M1) | 03a | ✅ code prêt, à exécuter après le 02 | |
 | 3b-c. Doc2Vec (M2), BERT + fine-tuning (M3) | 03b, 03c | à faire | |
