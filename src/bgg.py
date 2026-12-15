@@ -279,7 +279,18 @@ def preparer_m0(dossier_processed):
     return blocs, X, y
 
 
-def ajouter_variables(X, nouvelles):
+def ajouter_variables(X, nouvelles, indicateur=None):
     """Colle de nouvelles variables (un DataFrame avec une colonne `id`)
-    aux variables de M0, jeu par jeu. Un jeu absent reçoit des NaN."""
-    return X.join(nouvelles.set_index("id"), how="left")
+    aux variables de M0, jeu par jeu. Un jeu absent reçoit des NaN.
+
+    Si `indicateur` est un nom de colonne (par exemple "a_un_article"), on ajoute
+    une seule colonne 0/1 : 1 si le jeu a au moins une nouvelle variable renseignée,
+    0 sinon. Sans elle, la régression linéaire remplace les valeurs manquantes par
+    la médiane et ne sait pas qu'un jeu n'a pas de texte. C'est une règle fixe,
+    calculée jeu par jeu, qui n'apprend rien des données : aucune fuite."""
+    nouvelles = nouvelles.set_index("id")
+    resultat = X.join(nouvelles, how="left")
+    if indicateur is not None:
+        renseigne = nouvelles.notna().any(axis=1)
+        resultat[indicateur] = renseigne.reindex(X.index, fill_value=False).astype(int).values
+    return resultat
