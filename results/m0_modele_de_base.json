@@ -1,27 +1,70 @@
 {
   "reference_naive": {
-    "mae": 0.5391279069767442,
-    "rmse": 0.7066737512442884,
-    "r2": -0.003791314598449169
+    "mae": 0.5495189504373177,
+    "rmse": 0.7374158053438002,
+    "r2": -0.0009580130595772118
   },
-  "modele": "M0 - modèle de base (Kaggle)",
+  "configuration": {
+    "colonnes_numeriques": [
+      "annee_bornee",
+      "min_players",
+      "joueurs_max_bornes",
+      "duree_log",
+      "min_age",
+      "complexity_average",
+      "n_mechanics",
+      "mecaniques_inconnues",
+      "domaines_inconnus",
+      "jeu_ancien"
+    ],
+    "indicateurs_manquants": false,
+    "variante": "année + durée + joueurs"
+  },
+  "modele": "M0 - régression linéaire (Kaggle)",
+  "algorithme": "LinearRegression()",
   "n_variables": 90,
-  "reglage_retenu": {
-    "learning_rate": 0.05,
-    "max_leaf_nodes": 31,
-    "min_samples_leaf": 20
-  },
-  "cv_mae_moyenne": 0.3451934108705976,
-  "cv_mae_ecart_type": 0.0076309751712906665,
+  "reglage_retenu": "LinearRegression()",
+  "validation_croisee": "GroupKFold",
+  "cv_mae_moyenne": 0.3750727632934196,
+  "cv_mae_ecart_type": 0.010131646031592487,
   "cv_mae_par_bloc": [
-    0.3511992438571048,
-    0.35374194603786413,
-    0.348255059316208,
-    0.33342941582050684,
-    0.33934138932130425
+    0.36287998995634896,
+    0.36962035090613055,
+    0.3862124594931579,
+    0.37173176274870834,
+    0.38491925336275223
   ],
-  "train_mae": 0.26927929116849697,
-  "validation_mae": 0.33772514502215684,
-  "validation_rmse": 0.4335447134997902,
-  "validation_r2": 0.6221901266472731
+  "train_mae": 0.3556961908265672,
+  "validation_mae": 0.36833100179592054,
+  "validation_rmse": 0.5029891327471865,
+  "validation_r2": 0.5342979162071086,
+  "variantes": {
+    "colonnes telles quelles": {
+      "cv_mae_moyenne": 0.40855440763023976,
+      "cv_mae_ecart_type": 0.01593687083167991
+    },
+    "année bornée à 1900 + jeu ancien": {
+      "cv_mae_moyenne": 0.37562534884880017,
+      "cv_mae_ecart_type": 0.011191934109575148
+    },
+    "durée en log + joueurs bornés à 20": {
+      "cv_mae_moyenne": 0.40741262859685756,
+      "cv_mae_ecart_type": 0.015738283026506494
+    },
+    "année + durée + joueurs": {
+      "cv_mae_moyenne": 0.3750727632934196,
+      "cv_mae_ecart_type": 0.010131646031592487
+    },
+    "telles quelles + indicateurs de manque": {
+      "cv_mae_moyenne": 0.4085826859562921,
+      "cv_mae_ecart_type": 0.01629731277853525
+    }
+  },
+  "sensibilite_complexite": {
+    "régression linéaire": {
+      "avec la complexité": 0.3750727632934196,
+      "sans la complexité": 0.38737347283683954,
+      "écart": 0.012300709543419941
+    }
+  }
 }

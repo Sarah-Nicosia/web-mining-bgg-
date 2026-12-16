@@ -12,6 +12,7 @@ Le .gitignore applique cette règle : aucun CSV ni JSON de data/ n'est versionn�
 """
 
 import shutil
+from datetime import date
 from pathlib import Path
 
 import pandas as pd
@@ -48,6 +49,11 @@ def chemin_bgg():
         dossier_kaggle = Path(kagglehub.dataset_download(KAGGLE_DATASET))
         source = next(dossier_kaggle.rglob("*.csv"))
         shutil.copy(source, cible)
+        # kagglehub prend la dernière version du jeu Kaggle : on note laquelle (le chemin
+        # contient « versions/N ») pour pouvoir l'écrire dans data/README.md
+        provenance = f"{KAGGLE_DATASET} | {source} | copié le {date.today().isoformat()}\n"
+        (cible.parent / "bgg_dataset_provenance.txt").write_text(provenance, encoding="utf-8")
+        print("Jeu Kaggle téléchargé :", provenance.strip())
         return cible
     except Exception as erreur:
         raise FileNotFoundError(
