@@ -16,7 +16,7 @@ Si le téléchargement Kaggle échoue, téléchargez le CSV à la main sur Kaggl
 
 - **Notes BoardGameGeek** : collecte de février 2021 (jeu de données Kaggle). Quand `kagglehub` télécharge le fichier, `donnees.charger_bgg()` écrit `raw/bgg_dataset_provenance.txt` : le nom du jeu de données, le dossier source et la date de la copie. Notez dans le rapport la version Kaggle utilisée.
 - **Articles Wikipedia** : chaque article est lu **tel qu'il était le 28 février 2021 à 23:59:59 UTC** (`wiki.DATE_REFERENCE`), la date des notes. Pour chaque article, `wiki_revisions.csv` garde l'identifiant de la révision (`revid`), sa date, le titre final après redirection et la date du téléchargement : le corpus peut être reconstruit à l'identique (`https://en.wikipedia.org/w/index.php?oldid=<revid>`).
-- **Wikidata** (liaison des jeux, auteurs, éditeurs) : interrogé le jour où le notebook 02 tourne. Notez cette date [À COMPLÉTER].
+- **Wikidata** (liaison des jeux, auteurs, éditeurs) : interrogé le jour où le notebook 02 tourne : pour nos fichiers, le 15 décembre 2026 (UTC), la date des téléchargements notée dans `wiki_revisions.csv` (même exécution).
 
 ## Où vivent les fichiers que nous créons
 
