@@ -45,6 +45,35 @@ NB_ESSAIS = 4     # nouvelles tentatives en cas d'erreur passagère (429, 5xx, c
 # référence « fixe, écrite dans le code »).
 DATE_REFERENCE = "2021-02-28T23:59:59Z"
 
+# Articles qui ne portent PAS sur le jeu (vérification à la main, fin du notebook 02).
+# La liaison par l'ID BoardGameGeek évite les homonymes, mais pas les redirections :
+# pour ces jeux, la page reliée par Wikidata menait, en février 2021, à l'article d'un
+# éditeur, d'une liste de produits, d'un livre, d'un autre jeu... ; pour Hnefatafl,
+# Wikidata donne deux éléments et la règle du 02 a gardé le mauvais. Ces textes ne
+# décrivent pas le jeu : texte.charger_textes leur donne un texte vide (le jeu compte
+# comme un jeu sans article), le 02b les écarte dès le chargement, et le 02c ne garde
+# ni les auteurs et éditeurs de leur encadré ni leurs liens. Les articles d'une autre
+# ÉDITION ou d'une SÉRIE du même jeu sont gardés : ils décrivent un jeu très proche.
+ARTICLES_HORS_SUJET = {
+    249259: "War Chest -> Community Chest (organization) : une association de collecte de fonds",
+    30618: "Eat Poop You Cat -> Telephone game : un autre jeu (le jeu du téléphone)",
+    139030: "Mascarade -> Bruno Faidutti : l'auteur",
+    193621: "Joking Hazard -> Cyanide & Happiness : une bande dessinée en ligne",
+    759: "Turning Point: Stalingrad -> Avalon Hill : l'éditeur",
+    1770: "Aliens -> List of Alien, Predator, and Alien vs. Predator games : une liste de jeux",
+    2290: "Good & Bad Ghosts -> List of Milton Bradley Company products : une liste de produits",
+    1452: "Mhing -> Mahjong : un autre jeu",
+    3086: "The Omega Virus -> List of Milton Bradley Company products : une liste de produits",
+    696: "The Big Idea -> Cheapass Games : l'éditeur",
+    279: "The Very Clever Pipe Game -> Cheapass Games : l'éditeur",
+    1549: "Password -> Password (disambiguation) : une page d'homonymie",
+    1489: "Deadwood Studios USA -> Cheapass Games : l'éditeur",
+    4168: "Blitzkrieg -> Avalon Hill : l'éditeur",
+    6552: "Cashflow 101 -> Rich Dad Poor Dad : un livre",
+    4040: "Tri-Ominos -> Pressman Toy Corporation : l'éditeur",
+    2932: "Hnefatafl -> Fidchell : un autre jeu (mauvais choix entre deux éléments Wikidata)",
+}
+
 # Sections qui décrivent le SUCCÈS du jeu (prix, ventes, critiques), et non le jeu :
 # notre scénario les exclut, et une note ou un classement BoardGameGeek cité serait
 # une fuite. On les garde à part (text_reception), hors des modèles.

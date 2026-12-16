@@ -123,11 +123,13 @@ COLONNES_M0 = NUMERIC_FEATURES + ["n_mechanics", "mecaniques_inconnues", "domain
 # --------------------------------------------------------------------------
 # 1. Nettoyage
 # --------------------------------------------------------------------------
-# Trois noms de mécaniques BoardGameGeek contiennent eux-mêmes une virgule. Couper
-# chaque case sur toutes les virgules ferait de « Deck, Bag, and Pool Building » trois
-# mécaniques (« Deck », « Bag », « and Pool Building ») : trois colonnes identiques
-# dans le modèle, et deux mécaniques de trop dans n_mechanics. On protège ces noms
-# avant de couper (contrôle au notebook 01, étape 9).
+# Trois noms de mécaniques BoardGameGeek contiennent eux-mêmes une virgule. Dans le
+# fichier Kaggle de février 2021, deux sont écrits sans virgule (« Deck Bag and Pool
+# Building », « I Cut You Choose ») ; le troisième garde la sienne : « Worker Placement,
+# Different Worker Types » (52 jeux). Couper sur toutes les virgules en ferait
+# « Worker Placement » (que ces jeux ont déjà) et « Different Worker Types ». On protège
+# ces noms avant de couper (contrôle au notebook 01, étape 9) ; garder les trois
+# protège aussi une autre version du fichier qui aurait gardé les virgules.
 NOMS_AVEC_VIRGULE = [
     "Deck, Bag, and Pool Building",
     "I Cut, You Choose",
@@ -139,7 +141,8 @@ def split_list(text):
     """'Dice Rolling, Hand Management' -> ['Dice Rolling', 'Hand Management']
 
     Les noms de NOMS_AVEC_VIRGULE restent entiers :
-    'Deck, Bag, and Pool Building, Dice Rolling' -> ['Deck, Bag, and Pool Building', 'Dice Rolling']
+    'Worker Placement, Worker Placement, Different Worker Types'
+        -> ['Worker Placement', 'Worker Placement, Different Worker Types']
     """
     text = str(text)
     for nom in NOMS_AVEC_VIRGULE:

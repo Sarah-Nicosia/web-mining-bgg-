@@ -16,6 +16,9 @@ est même une fuite, car ce classement est calculé à partir des notes.
 
 BERT (personne C) n'utilise PAS ce prétraitement : il lit le texte brut,
 car il a besoin des phrases complètes pour comprendre le contexte.
+
+Les 17 articles qui ne portent pas sur le jeu (wiki.ARTICLES_HORS_SUJET,
+vérification à la main du notebook 02) reçoivent un texte vide.
 """
 
 import json
@@ -26,6 +29,8 @@ import nltk
 import pandas as pd
 from nltk.corpus import stopwords
 from nltk.stem import PorterStemmer
+
+from . import wiki
 
 # Ressources nltk : téléchargées seulement si elles manquent (une seule fois)
 for ressource, chemin in [("punkt", "tokenizers/punkt"), ("punkt_tab", "tokenizers/punkt_tab"),
@@ -40,12 +45,22 @@ stemmer = PorterStemmer()
 
 # Phrases qui annoncent le succès du jeu. La liste élargit la liste stricte du 02b
 # (Spiel des Jahres, nominated, BoardGameGeek, best-selling, acclaimed) : autres prix,
-# « award(s) », ventes et exemplaires vendus. Elle retire aussi quelques phrases de
-# règles (« award points »...) : sa précision et son rappel sont mesurés au 02b.
+# « award(s) », ventes et exemplaires vendus, critiques (« reviews », « praised »,
+# « critics ») et popularité (« popular », « popularity », « the success of »).
+# Elle retire aussi des phrases de règles ou d'histoire (« award points », « a popular
+# variant ») : c'est accepté, car une phrase retirée à tort enlève un peu de texte
+# sans créer de fuite. Sa précision et son rappel sont mesurés au 02b (étapes 5.6 et
+# 5.7), et cette lecture a conduit à deux corrections :
+# - « \bnominat » (début de mot) : sans la limite de mot, le motif attrapait aussi
+#   « denominations » (les billets du Monopoly...) ;
+# - les critiques, la popularité, « sales » et l'Essen Feather ont été ajoutés : c'était
+#   la plupart des phrases de succès qui passaient à travers le premier motif.
 SUCCES = re.compile(
-    r"spiel des jahres|kennerspiel|deutscher spiele ?preis|golden geek|as d['’]or|"
-    r"origins award|mensa select|international gamers award|\bawards?\b|nominat|"
-    r"acclaim|best[- ]?sell|\bsold\b|\bcopies\b|boardgamegeek|\bbgg\b",
+    r"spiel des jahres|kennerspiel|deutscher spiele ?preis|golden geek|as d['’]or|essen feather|"
+    r"origins award|mensa select|international gamers award|\bawards?\b|\bnominat|"
+    r"acclaim|\bprais\w*|\bcritics?\b|\breview(?:s|ed|ers?)?\b|\bpopular\w*|"
+    r"\bsuccess of\b|commercial(?:ly)? success|best[- ]?sell|\bsold\b|\bcopies\b|\bsales\b|"
+    r"boardgamegeek|\bbgg\b",
     flags=re.IGNORECASE,
 )
 
@@ -80,7 +95,7 @@ def preprocess(text):
     return [stemmer.stem(token) for token in tokenize(text) if is_useful(token)]
 
 
-def charger_textes(dossier_processed, ids, sans_succes=True, avec_reception=False):
+def charger_textes(dossier_processed, ids, sans_succes=True, avec_reception=False, sans_hors_sujet=True):
     """Renvoie un DataFrame (id, text) pour les jeux demandés.
 
     `text` = la partie DESCRIPTION de l'article Wikipedia (introduction,
@@ -92,14 +107,17 @@ def charger_textes(dossier_processed, ids, sans_succes=True, avec_reception=Fals
       qui parlent du succès (décision du 02b) ;
     - avec_reception=True : on AJOUTE la partie réception. Ce n'est PAS un modèle
       utilisable : c'est un « contrôle positif » (notebook 03a), pour vérifier que la
-      méthode voit un effet quand le texte contient la réponse.
+      méthode voit un effet quand le texte contient la réponse ;
+    - sans_hors_sujet=True (par défaut) : les articles qui ne portent pas sur le jeu
+      (wiki.ARTICLES_HORS_SUJET, décision du 02) reçoivent un texte vide, comme un jeu
+      sans article.
     """
     with open(Path(dossier_processed) / "wiki_articles.json", encoding="utf-8") as f:
         articles = {a["id"]: a for a in json.load(f)}
     textes = []
     for i in ids:
         article = articles.get(i)
-        if article is None:
+        if article is None or (sans_hors_sujet and i in wiki.ARTICLES_HORS_SUJET):
             textes.append("")
             continue
         texte = article.get("text_description") or ""
