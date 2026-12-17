@@ -1,108 +1,327 @@
 {
-  "modele": "M2 - M0 + Doc2Vec",
-  "n_variables": 190,
-  "reglage_retenu": {
-    "learning_rate": 0.1,
-    "max_leaf_nodes": 15,
-    "min_samples_leaf": 20
+  "reglage": {
+    "variante": "PV-DBOW",
+    "dm": 0,
+    "dimensions": 50,
+    "min_count": 5,
+    "epochs": 40
   },
-  "cv_mae_moyenne": 0.34426040416585424,
-  "cv_mae_ecart_type": 0.005180666295874936,
-  "cv_mae_par_bloc": [
-    0.3462479162614691,
-    0.34786751444144587,
-    0.34664099122537456,
-    0.3339575049207145,
-    0.3465880939802673
-  ],
-  "train_mae": 0.2551393917031158,
-  "validation_mae": 0.3208012999873144,
-  "validation_rmse": 0.41620291953361055,
-  "validation_r2": 0.6518104297970739,
-  "variante": "PV-DM",
-  "dimensions": 100,
-  "min_count": 5,
-  "epochs": 40,
-  "essais": [
+  "grille": [
     {
       "variante": "PV-DBOW",
-      "dm": 0,
+      "dimensions": 1,
+      "train_mae": 0.3535257020026209,
+      "cv_mae": 0.3739005920641574,
+      "cv_ecart_type": 0.0164539740715499
+    },
+    {
+      "variante": "PV-DBOW",
+      "dimensions": 2,
+      "train_mae": 0.3521727725409447,
+      "cv_mae": 0.3729744607283117,
+      "cv_ecart_type": 0.0175482296625858
+    },
+    {
+      "variante": "PV-DBOW",
+      "dimensions": 3,
+      "train_mae": 0.3523119561693483,
+      "cv_mae": 0.3733392884683144,
+      "cv_ecart_type": 0.0176248041284077
+    },
+    {
+      "variante": "PV-DBOW",
+      "dimensions": 5,
+      "train_mae": 0.3526054878846382,
+      "cv_mae": 0.3737705086960896,
+      "cv_ecart_type": 0.0171860499630046
+    },
+    {
+      "variante": "PV-DBOW",
+      "dimensions": 10,
+      "train_mae": 0.351190251538402,
+      "cv_mae": 0.3727815194716541,
+      "cv_ecart_type": 0.0154181893339661
+    },
+    {
+      "variante": "PV-DBOW",
+      "dimensions": 15,
+      "train_mae": 0.3487394301477239,
+      "cv_mae": 0.3723934693069698,
+      "cv_ecart_type": 0.0162545659931188
+    },
+    {
+      "variante": "PV-DBOW",
       "dimensions": 20,
-      "cv_mae": 0.34344799053774666,
-      "cv_ecart_type": 0.004131313717850988,
-      "validation_mae": 0.3292182413706384,
-      "validation_mae_avec_texte": 0.35383311085707303
+      "train_mae": 0.3477441676856882,
+      "cv_mae": 0.3707624258286087,
+      "cv_ecart_type": 0.0166007608250312
     },
     {
       "variante": "PV-DBOW",
-      "dm": 0,
       "dimensions": 50,
-      "cv_mae": 0.3433892292211136,
-      "cv_ecart_type": 0.008403249757125995,
-      "validation_mae": 0.3276598151221623,
-      "validation_mae_avec_texte": 0.343753484378351
+      "train_mae": 0.3436551059040861,
+      "cv_mae": 0.3707523229528433,
+      "cv_ecart_type": 0.0176607748600622
     },
     {
       "variante": "PV-DBOW",
-      "dm": 0,
       "dimensions": 100,
-      "cv_mae": 0.34330644740439126,
-      "cv_ecart_type": 0.006399180932973933,
-      "validation_mae": 0.3226906359848184,
-      "validation_mae_avec_texte": 0.339317189554203
+      "train_mae": 0.3366949569984668,
+      "cv_mae": 0.3734422975399738,
+      "cv_ecart_type": 0.0187581838503302
+    },
+    {
+      "variante": "PV-DBOW",
+      "dimensions": 150,
+      "train_mae": 0.3295762215331685,
+      "cv_mae": 0.382138996852275,
+      "cv_ecart_type": 0.0205969875443648
+    },
+    {
+      "variante": "PV-DBOW",
+      "dimensions": 200,
+      "train_mae": 0.3216724570686457,
+      "cv_mae": 0.4010870038386608,
+      "cv_ecart_type": 0.0217743943381907
+    },
+    {
+      "variante": "PV-DBOW",
+      "dimensions": 300,
+      "train_mae": 0.3002960506440128,
+      "cv_mae": 0.4568862386644204,
+      "cv_ecart_type": 0.025986220720515
     },
     {
       "variante": "PV-DM",
-      "dm": 1,
+      "dimensions": 1,
+      "train_mae": 0.3535019303768646,
+      "cv_mae": 0.3737708630611582,
+      "cv_ecart_type": 0.0166847493872356
+    },
+    {
+      "variante": "PV-DM",
+      "dimensions": 2,
+      "train_mae": 0.3523207764595477,
+      "cv_mae": 0.3731733094207585,
+      "cv_ecart_type": 0.0169089194929561
+    },
+    {
+      "variante": "PV-DM",
+      "dimensions": 3,
+      "train_mae": 0.3522215758233681,
+      "cv_mae": 0.3732508940824498,
+      "cv_ecart_type": 0.0167586575381738
+    },
+    {
+      "variante": "PV-DM",
+      "dimensions": 5,
+      "train_mae": 0.3516835083613993,
+      "cv_mae": 0.3730704002965012,
+      "cv_ecart_type": 0.0159352233457056
+    },
+    {
+      "variante": "PV-DM",
+      "dimensions": 10,
+      "train_mae": 0.3506773968351008,
+      "cv_mae": 0.3721240425607718,
+      "cv_ecart_type": 0.0155607232702352
+    },
+    {
+      "variante": "PV-DM",
+      "dimensions": 15,
+      "train_mae": 0.3482595505885411,
+      "cv_mae": 0.3721230665810443,
+      "cv_ecart_type": 0.0160583141814773
+    },
+    {
+      "variante": "PV-DM",
       "dimensions": 20,
-      "cv_mae": 0.3417844790474335,
-      "cv_ecart_type": 0.005946085889914309,
-      "validation_mae": 0.3288776513615781,
-      "validation_mae_avec_texte": 0.33814444717549597
+      "train_mae": 0.3475162830994392,
+      "cv_mae": 0.3731427454727316,
+      "cv_ecart_type": 0.015551293668623
     },
     {
       "variante": "PV-DM",
-      "dm": 1,
       "dimensions": 50,
-      "cv_mae": 0.34308277074615107,
-      "cv_ecart_type": 0.006680851189066226,
-      "validation_mae": 0.3320996078679888,
-      "validation_mae_avec_texte": 0.358580750261115
+      "train_mae": 0.3428155965305355,
+      "cv_mae": 0.3743998076314084,
+      "cv_ecart_type": 0.0153822221923988
     },
     {
       "variante": "PV-DM",
-      "dm": 1,
       "dimensions": 100,
-      "cv_mae": 0.34426040416585424,
-      "cv_ecart_type": 0.005180666295874936,
-      "validation_mae": 0.3208012999873144,
-      "validation_mae_avec_texte": 0.33105943615677885
+      "train_mae": 0.3339869943670782,
+      "cv_mae": 0.3836267322183542,
+      "cv_ecart_type": 0.0103910978119918
+    },
+    {
+      "variante": "PV-DM",
+      "dimensions": 150,
+      "train_mae": 0.3260822009849677,
+      "cv_mae": 0.4003403593844165,
+      "cv_ecart_type": 0.016589464966398
+    },
+    {
+      "variante": "PV-DM",
+      "dimensions": 200,
+      "train_mae": 0.3180326839478804,
+      "cv_mae": 0.4359916198387344,
+      "cv_ecart_type": 0.0235182590140302
+    },
+    {
+      "variante": "PV-DM",
+      "dimensions": 300,
+      "train_mae": 0.2976789288936576,
+      "cv_mae": 0.6410977421969651,
+      "cv_ecart_type": 0.0769890534162489
     }
   ],
-  "comparaison_par_groupe": [
+  "validation_croisee": {
+    "M0": {
+      "modele": "M0",
+      "algorithme": "LinearRegression()",
+      "n_variables": 90,
+      "reglage_retenu": "LinearRegression()",
+      "validation_croisee": "GroupKFold",
+      "cv_mae_moyenne": 0.3760407088036949,
+      "cv_mae_ecart_type": 0.017152370520561386,
+      "cv_mae_par_bloc": [
+        0.3818706727195021,
+        0.3913924154862448,
+        0.34767159125322067,
+        0.3858197113007216,
+        0.3734491532587853
+      ],
+      "train_mae": 0.3556961908265672
+    },
+    "M0 + a_un_article": {
+      "modele": "M0 + a_un_article",
+      "algorithme": "LinearRegression()",
+      "n_variables": 91,
+      "reglage_retenu": "LinearRegression()",
+      "validation_croisee": "GroupKFold",
+      "cv_mae_moyenne": 0.3737267867763476,
+      "cv_mae_ecart_type": 0.016858445893349516,
+      "cv_mae_par_bloc": [
+        0.3808720463483485,
+        0.38919622661008063,
+        0.3455029240745055,
+        0.380663722861135,
+        0.3723990139876682
+      ],
+      "train_mae": 0.3532644305073609
+    },
+    "M2 (Doc2Vec)": {
+      "modele": "M2 (Doc2Vec)",
+      "algorithme": "LinearRegression()",
+      "n_variables": 141,
+      "reglage_retenu": "LinearRegression()",
+      "validation_croisee": "GroupKFold",
+      "cv_mae_moyenne": 0.3707523229528433,
+      "cv_mae_ecart_type": 0.01766077486006225,
+      "cv_mae_par_bloc": [
+        0.3758595690645932,
+        0.3871469963126241,
+        0.3406868590004507,
+        0.3774981698168264,
+        0.37257002056972216
+      ],
+      "train_mae": 0.344161659950386
+    },
+    "M0 + a_un_article (XGBoost)": {
+      "modele": "M0 + a_un_article (XGBoost)",
+      "algorithme": "XGBRegressor(learning_rate=0.05, max_depth=4, n_estimators=300)",
+      "n_variables": 91,
+      "reglage_retenu": "XGBRegressor(learning_rate=0.05, max_depth=4, n_estimators=300)",
+      "validation_croisee": "GroupKFold",
+      "cv_mae_moyenne": 0.3413690653298118,
+      "cv_mae_ecart_type": 0.013055215520958124,
+      "cv_mae_par_bloc": [
+        0.3405187442085959,
+        0.3621027986353094,
+        0.32637618366588245,
+        0.34160696251609113,
+        0.33624063762318007
+      ],
+      "train_mae": 0.25244856752222233
+    },
+    "M2 (XGBoost, Doc2Vec)": {
+      "modele": "M2 (XGBoost, Doc2Vec)",
+      "algorithme": "XGBRegressor(learning_rate=0.05, max_depth=4, n_estimators=300)",
+      "n_variables": 141,
+      "reglage_retenu": "XGBRegressor(learning_rate=0.05, max_depth=4, n_estimators=300)",
+      "validation_croisee": "GroupKFold",
+      "cv_mae_moyenne": 0.34318053215720434,
+      "cv_mae_ecart_type": 0.014637234970417051,
+      "cv_mae_par_bloc": [
+        0.3431085290735418,
+        0.36238177223205564,
+        0.32337616008411757,
+        0.3504412755792792,
+        0.33659492381702766
+      ],
+      "train_mae": 0.24669366959311745
+    }
+  },
+  "controles": [
     {
-      "groupe": "tous les jeux",
-      "nb_jeux": 688,
-      "MAE M0": 0.3343001728682098,
-      "MAE M2": 0.3208012999873144,
-      "gain": 0.013498872880895407,
-      "gain (%)": 4.037949715992827
+      "texte": "(b) texte retenu",
+      "n_jeux": 501.0,
+      "mae_reference": 0.4427296940944738,
+      "mae_nouveau": 0.4414745587959857,
+      "gain_moyen": 0.0012551352984881796,
+      "ic95_bas": -0.011784582176417783,
+      "ic95_haut": 0.014294852773394142
     },
     {
-      "groupe": "avec texte",
-      "nb_jeux": 127,
-      "MAE M0": 0.3731773511522004,
-      "MAE M2": 0.33105943615677885,
-      "gain": 0.04211791499542156,
-      "gain (%)": 11.286299896116622
+      "texte": "(c) contrôle positif",
+      "n_jeux": 501.0,
+      "mae_reference": 0.4427296940944738,
+      "mae_nouveau": 0.4435166606702841,
+      "gain_moyen": -0.0007869665758102471,
+      "ic95_bas": -0.015545037488346923,
+      "ic95_haut": 0.01397110433672643
     },
     {
-      "groupe": "avec texte, sans rééditions",
-      "nb_jeux": 119,
-      "MAE M0": 0.38251855061651036,
-      "MAE M2": 0.3378017918242291,
-      "gain": 0.044716758792281264,
-      "gain (%)": 11.690088943454024
+      "texte": "(d) contrôle négatif",
+      "n_jeux": 501.0,
+      "mae_reference": 0.4427296940944738,
+      "mae_nouveau": 0.46319918136114824,
+      "gain_moyen": -0.020469487266674403,
+      "ic95_bas": -0.032174138722909286,
+      "ic95_haut": -0.008764835810439521
+    }
+  ],
+  "validation": [
+    {
+      "modèle": "M0",
+      "validation_mae": 0.3683310017959206,
+      "validation_r2": 0.5342979162071086,
+      "mae_avec_texte": 0.3548681777500818
+    },
+    {
+      "modèle": "M0 + a_un_article",
+      "validation_mae": 0.36720124229920437,
+      "validation_r2": 0.5372076899536947,
+      "mae_avec_texte": 0.3547070386349298
+    },
+    {
+      "modèle": "M2 (Doc2Vec)",
+      "validation_mae": 0.36651136032832166,
+      "validation_r2": 0.5402093043799889,
+      "mae_avec_texte": 0.35465736779866736
+    },
+    {
+      "modèle": "M0 + a_un_article (XGBoost)",
+      "validation_mae": 0.33511572669615897,
+      "validation_r2": 0.6086268134725307,
+      "mae_avec_texte": 0.30095350823159944
+    },
+    {
+      "modèle": "M2 (XGBoost, Doc2Vec)",
+      "validation_mae": 0.33860101569150697,
+      "validation_r2": 0.5977146650394898,
+      "mae_avec_texte": 0.32181709774469924
     }
   ]
 }
