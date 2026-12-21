@@ -115,57 +115,6 @@
         0.3663177041888386
       ],
       "train_mae": 0.3145838588374827
-    },
-    "M0 (XGBoost)": {
-      "modele": "M0 (XGBoost)",
-      "algorithme": "XGBRegressor(learning_rate=0.05, max_depth=4, n_estimators=300)",
-      "n_variables": 90,
-      "reglage_retenu": "XGBRegressor(learning_rate=0.05, max_depth=4, n_estimators=300)",
-      "validation_croisee": "GroupKFold",
-      "cv_mae_moyenne": 0.34191982746124266,
-      "cv_mae_ecart_type": 0.01550348831654638,
-      "cv_mae_par_bloc": [
-        0.36333778500556946,
-        0.3256252110004425,
-        0.3457854092121124,
-        0.327890008687973,
-        0.34696072340011597
-      ],
-      "train_mae": 0.2603188455104828
-    },
-    "M0 + a_un_article (XGBoost)": {
-      "modele": "M0 + a_un_article (XGBoost)",
-      "algorithme": "XGBRegressor(learning_rate=0.05, max_depth=4, n_estimators=300)",
-      "n_variables": 91,
-      "reglage_retenu": "XGBRegressor(learning_rate=0.05, max_depth=4, n_estimators=300)",
-      "validation_croisee": "GroupKFold",
-      "cv_mae_moyenne": 0.33769912719726564,
-      "cv_mae_ecart_type": 0.01536991011509901,
-      "cv_mae_par_bloc": [
-        0.3583064377307892,
-        0.3170407712459564,
-        0.34106817841529846,
-        0.3298493027687073,
-        0.3422309458255768
-      ],
-      "train_mae": 0.25244855880737305
-    },
-    "M1 (XGBoost, TF-IDF + SVD)": {
-      "modele": "M1 (XGBoost, TF-IDF + SVD)",
-      "algorithme": "XGBRegressor(learning_rate=0.05, max_depth=4, n_estimators=300)",
-      "n_variables": 191,
-      "reglage_retenu": "XGBRegressor(learning_rate=0.05, max_depth=4, n_estimators=300)",
-      "validation_croisee": "GroupKFold",
-      "cv_mae_moyenne": 0.33987300992012026,
-      "cv_mae_ecart_type": 0.01440353376771124,
-      "cv_mae_par_bloc": [
-        0.3597348928451538,
-        0.32506507635116577,
-        0.3396744728088379,
-        0.3273395895957947,
-        0.34755101799964905
-      ],
-      "train_mae": 0.2447616308927536
     }
   },
   "comparaison_par_jeu": [
@@ -483,33 +432,6 @@
       "mae_sans_texte": 0.3677936855245232,
       "mae_sans_reeditions_croisees": 0.3639180018906154,
       "mae_avec_texte_sans_reeditions": 0.34510271724053326
-    },
-    {
-      "modèle": "M0 (XGBoost)",
-      "validation_mae": 0.33980294874041145,
-      "validation_r2": 0.6022759675979614,
-      "mae_avec_texte": 0.33211182165954073,
-      "mae_sans_texte": 0.34140075331002895,
-      "mae_sans_reeditions_croisees": 0.3399759464820806,
-      "mae_avec_texte_sans_reeditions": 0.3330589355566563
-    },
-    {
-      "modèle": "M0 + a_un_article (XGBoost)",
-      "validation_mae": 0.33511572669615897,
-      "validation_r2": 0.6086268424987793,
-      "mae_avec_texte": 0.30095350823159944,
-      "mae_sans_texte": 0.3422128072926696,
-      "mae_sans_reeditions_croisees": 0.3354045959946013,
-      "mae_avec_texte_sans_reeditions": 0.3023527667868851
-    },
-    {
-      "modèle": "M1 (XGBoost, TF-IDF + SVD)",
-      "validation_mae": 0.3404457151229458,
-      "validation_r2": 0.5969316363334656,
-      "mae_avec_texte": 0.3258011567390571,
-      "mae_sans_texte": 0.34348807056185227,
-      "mae_sans_reeditions_croisees": 0.3409124552316039,
-      "mae_avec_texte_sans_reeditions": 0.3284086132864667
     }
   ]
 }
