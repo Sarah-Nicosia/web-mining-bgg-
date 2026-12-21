@@ -80,7 +80,7 @@ Les chiffres de la première exécution sont donnés pour mémoire. Le protocole
 | Référence naïve (médiane) | 01 | fait | MAE de validation 0,550 (première exécution : 0,539) |
 | 1. Modèle de base M0 (Kaggle, régression linéaire) | 01 | fait | MAE de validation 0,368, CV 0,375 ± 0,010, R² 0,53 (première exécution : MAE 0,399, CV 0,408 ± 0,011, R² 0,46) |
 | 2. Collecte Wikidata + Wikipedia (février 2021) | 02 | fait | 44,0 % des jeux dans Wikidata, 20,4 % reliés à un article ; 781 articles existaient fin février 2021 (18,2 %), 764 après le retrait de 17 articles hors sujet (17,8 %) |
-| 2b. Contrôle du corpus | 02b | fait, sauf 70 vérifications à la main de l'étape 9 | 1 207 phrases de succès retirées (57 % des descriptions) ; 88 jeux partagent 41 textes ; 1 réédition croisée (validation) ; jointure : 1 article manqué sur 30 jeux vérifiés |
+| 2b. Contrôle du corpus | 02b | fait | 1 207 phrases de succès retirées (57 % des descriptions) ; 88 jeux partagent 41 textes ; 1 réédition croisée (validation) ; jointure : 1 article manqué sur 100 jeux vérifiés à la main (intervalle de confiance à 95 % : de 0,03 % à 5,4 %) |
 | 2c. Auteurs, éditeurs, liens | 02c | à réexécuter (accès à Wikipedia), contrôle à la main à faire | |
 | 3a. Prétraitement commun + TF-IDF (M1) | 03a | fait | pas d'amélioration démontrée : MAE de validation 0,368 (SVD) et 0,363 (Ridge), contre 0,368 pour M0 et 0,367 pour M0 + `a_un_article` |
 | 3b. Doc2Vec (M2) | 03b | à réexécuter, puis à adapter au pipeline | |
