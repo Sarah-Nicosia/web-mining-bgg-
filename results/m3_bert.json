@@ -1,0 +1,101 @@
+{
+  "modele_bert": "all-MiniLM-L6-v2 (gelé, 384 dimensions, 256 tokens au plus)",
+  "part_textes_coupes": 0.8343313373253493,
+  "validation_croisee": {
+    "Référence (Ridge)": {
+      "modele": "Référence (Ridge)",
+      "algorithme": "Ridge(alpha=0.01)",
+      "n_variables": 91,
+      "reglage_retenu": "Ridge(alpha=0.01)",
+      "validation_croisee": "GroupKFold",
+      "cv_mae_moyenne": 0.37285568087900806,
+      "cv_mae_ecart_type": 0.019119805894552973,
+      "cv_mae_par_bloc": [
+        0.3948882478488895,
+        0.38012759143634284,
+        0.35477532342587415,
+        0.35090251534090705,
+        0.38358472634302687
+      ],
+      "train_mae": 0.35326452488855153
+    },
+    "M3 (BERT + Ridge)": {
+      "modele": "M3 (BERT + Ridge)",
+      "algorithme": "Ridge(alpha=3)",
+      "n_variables": 475,
+      "reglage_retenu": "Ridge(alpha=3)",
+      "validation_croisee": "GroupKFold",
+      "cv_mae_moyenne": 0.3709572680946259,
+      "cv_mae_ecart_type": 0.019107874577019932,
+      "cv_mae_par_bloc": [
+        0.393977071053517,
+        0.3769324670411007,
+        0.35408981723920513,
+        0.3485108873572058,
+        0.3812760977821009
+      ],
+      "train_mae": 0.3401572387733634
+    }
+  },
+  "controles": [
+    {
+      "texte": "(b) texte retenu",
+      "n_jeux": 501,
+      "mae_reference": 0.4451644623830958,
+      "mae_nouveau": 0.4441997854872349,
+      "gain_moyen": 0.0009646768958609771,
+      "ic95_bas": -0.010303339947259052,
+      "ic95_haut": 0.012232693738981006
+    },
+    {
+      "texte": "(c) contrôle positif : + réception",
+      "n_jeux": 501,
+      "mae_reference": 0.4451644623830958,
+      "mae_nouveau": 0.43749876671785265,
+      "gain_moyen": 0.007665695665243224,
+      "ic95_bas": -0.0037358509095323884,
+      "ic95_haut": 0.019067242240018836
+    },
+    {
+      "texte": "(d) contrôle négatif : textes mélangés",
+      "n_jeux": 501,
+      "mae_reference": 0.4451644623830958,
+      "mae_nouveau": 0.4603978079682979,
+      "gain_moyen": -0.015233345585202064,
+      "ic95_bas": -0.02403127056138321,
+      "ic95_haut": -0.006435420609020916
+    }
+  ],
+  "validation": [
+    {
+      "modèle": "M0",
+      "validation_mae": 0.36833100179592054,
+      "validation_r2": 0.5342979162071086,
+      "mae_avec_texte": 0.3548681777500815
+    },
+    {
+      "modèle": "Référence (Ridge)",
+      "validation_mae": 0.3672014869646596,
+      "validation_r2": 0.5372073737858456,
+      "mae_avec_texte": 0.3547079165639068
+    },
+    {
+      "modèle": "M3 (BERT + Ridge)",
+      "validation_mae": 0.36637355364578744,
+      "validation_r2": 0.5386624323116214,
+      "mae_avec_texte": 0.35674106501846037
+    },
+    {
+      "modèle": "M1 (Ridge, TF-IDF complet)",
+      "validation_mae": 0.3633922835277175,
+      "validation_r2": 0.5450497999908701,
+      "mae_avec_texte": 0.3422058739159755
+    },
+    {
+      "modèle": "M2 (Doc2Vec)",
+      "validation_mae": 0.36651136032832166,
+      "validation_r2": 0.5402093043799889,
+      "mae_avec_texte": 0.35465736779866736
+    }
+  ]
+}

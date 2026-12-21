@@ -1,0 +1,66 @@
+{
+  "validation_croisee": {
+    "M0": {
+      "modele": "M0",
+      "algorithme": "LinearRegression()",
+      "n_variables": 90,
+      "reglage_retenu": "LinearRegression()",
+      "validation_croisee": "GroupKFold",
+      "cv_mae_moyenne": 0.3760407088036949,
+      "cv_mae_ecart_type": 0.017152370520561386,
+      "cv_mae_par_bloc": [
+        0.3818706727195021,
+        0.3913924154862448,
+        0.34767159125322067,
+        0.3858197113007216,
+        0.3734491532587853
+      ],
+      "train_mae": 0.3556961908265672
+    },
+    "M4 (graphe)": {
+      "modele": "M4 (graphe)",
+      "algorithme": "LinearRegression()",
+      "n_variables": 96,
+      "reglage_retenu": "LinearRegression()",
+      "validation_croisee": "GroupKFold",
+      "cv_mae_moyenne": 0.37279542662145604,
+      "cv_mae_ecart_type": 0.01486699493552091,
+      "cv_mae_par_bloc": [
+        0.3767335589835603,
+        0.3882535556870815,
+        0.3479952970815001,
+        0.37550717022565083,
+        0.3754875511294878
+      ],
+      "train_mae": 0.351157134682636
+    }
+  },
+  "gain_par_jeu": {
+    "n_jeux": 655,
+    "mae_reference": 0.41692905527137925,
+    "mae_nouveau": 0.4045196662716054,
+    "gain_moyen": 0.012409388999773882,
+    "ic95_bas": 0.0021218509012037867,
+    "ic95_haut": 0.022696927098343977
+  },
+  "validation": [
+    {
+      "modele": "M0",
+      "MAE validation": 0.3683310017959206,
+      "MAE jeux du graphe": 0.33578850297357765
+    },
+    {
+      "modele": "M4 (graphe)",
+      "MAE validation": 0.3679716851596859,
+      "MAE jeux du graphe": 0.33849765280550653
+    }
+  ],
+  "coefficients": {
+    "graphe_present": 0.06565335958596366,
+    "graphe_centralite_degre": 0.03731904713311682,
+    "graphe_proximite": -0.1576158501326574,
+    "graphe_intermediarite": -0.002629466197609426,
+    "graphe_pagerank": -0.0179243089593087,
+    "graphe_taille_composante": 0.1465933960543827
+  }
+}
