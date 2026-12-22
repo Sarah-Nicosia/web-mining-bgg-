@@ -242,7 +242,7 @@ def groupes_de_jeux(df, titres_wiki=None):
        'Pandemic', '7 Wonders Duel' rejoint '7 Wonders'.
     Si `titres_wiki` est donné (une valeur par ligne de df, NaN si pas d'article), deux
     jeux reliés au même article Wikipedia sont aussi mis dans le même groupe : c'est le
-    cas des rééditions qui partagent un texte (notebook 02b, étape 7).
+    cas des rééditions qui partagent un texte (notebook 02b, étape 4).
     """
     cles = df["name"].map(cle_de_famille)
     connues = set(cles)
@@ -523,11 +523,43 @@ def reference_naive(y_train, y_val):
     return metriques(y_val, naive.predict(np.zeros((len(y_val), 1))))
 
 
+class BlocsParGroupes(GroupKFold):
+    """GroupKFold à 5 blocs qui forme les mêmes blocs quelle que soit la version.
+
+    GroupKFold range les groupes du plus grand au plus petit, puis met chaque
+    groupe dans le bloc le moins rempli. Presque tous nos groupes ont la même
+    taille (un seul jeu) : l'ordre entre groupes de même taille décide donc de
+    la composition des blocs. Jusqu'à scikit-learn 1.8, ce tri n'est pas stable
+    (np.argsort par défaut) et cet ordre peut changer avec la version de
+    scikit-learn ou de numpy. Depuis la 1.9, le tri est stable. Cette classe
+    reprend le calcul de la 1.9, pour obtenir les mêmes blocs partout.
+    """
+
+    def __init__(self, n_splits=N_BLOCS):
+        super().__init__(n_splits=n_splits)
+
+    def _iter_test_indices(self, X, y, groups):
+        if groups is None:
+            raise ValueError("Il faut donner les groupes.")
+        groupes_uniques, idx = np.unique(np.asarray(groups), return_inverse=True)
+        taille = np.bincount(idx)
+        ordre = np.argsort(taille, kind="stable")[::-1]
+        remplissage = np.zeros(self.n_splits)
+        bloc_du_groupe = np.zeros(len(groupes_uniques))
+        for g in ordre:
+            bloc = np.argmin(remplissage)
+            remplissage[bloc] += taille[g]
+            bloc_du_groupe[g] = bloc
+        blocs = bloc_du_groupe[idx]
+        for b in range(self.n_splits):
+            yield np.where(blocs == b)[0]
+
+
 def blocs_de_validation_croisee(groupes=None):
     """GroupKFold à 5 blocs (un groupe entier dans un seul bloc) quand on connaît les groupes."""
     if groupes is None:
         return KFold(n_splits=N_BLOCS, shuffle=True, random_state=SEED)
-    return GroupKFold(n_splits=N_BLOCS)
+    return BlocsParGroupes()
 
 
 def _decrire(modele):
@@ -623,7 +655,7 @@ def predictions_hors_bloc(modele, X, y, groupes):
     """Prédictions « hors bloc » : chaque jeu d'entraînement est prédit par un modèle
     entraîné sans son groupe (cross_val_predict, mêmes blocs GroupKFold)."""
     return cross_val_predict(clone(modele), X, y, groups=np.asarray(groupes),
-                             cv=GroupKFold(n_splits=N_BLOCS))
+                             cv=BlocsParGroupes())
 
 
 def comparer_par_jeu(y, pred_reference, pred_nouveau, masque=None, groupes=None):
