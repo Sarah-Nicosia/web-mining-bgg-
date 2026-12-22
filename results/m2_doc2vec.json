@@ -10,170 +10,170 @@
     {
       "variante": "PV-DBOW",
       "dimensions": 1,
-      "train_mae": 0.3535257020026209,
-      "cv_mae": 0.3739005920641574,
-      "cv_ecart_type": 0.0164539740715499
+      "train_mae": 0.35406874333159055,
+      "cv_mae": 0.3713719443879689,
+      "cv_ecart_type": 0.014190402935268832
     },
     {
       "variante": "PV-DBOW",
       "dimensions": 2,
-      "train_mae": 0.3521727725409447,
-      "cv_mae": 0.3729744607283117,
-      "cv_ecart_type": 0.0175482296625858
+      "train_mae": 0.35266366892004936,
+      "cv_mae": 0.3701973849250938,
+      "cv_ecart_type": 0.015167320206494429
     },
     {
       "variante": "PV-DBOW",
       "dimensions": 3,
-      "train_mae": 0.3523119561693483,
-      "cv_mae": 0.3733392884683144,
-      "cv_ecart_type": 0.0176248041284077
+      "train_mae": 0.35248799280185206,
+      "cv_mae": 0.3708496885657248,
+      "cv_ecart_type": 0.015418609584593556
     },
     {
       "variante": "PV-DBOW",
       "dimensions": 5,
-      "train_mae": 0.3526054878846382,
-      "cv_mae": 0.3737705086960896,
-      "cv_ecart_type": 0.0171860499630046
+      "train_mae": 0.3527006075813095,
+      "cv_mae": 0.37188080292373443,
+      "cv_ecart_type": 0.015485968806604364
     },
     {
       "variante": "PV-DBOW",
       "dimensions": 10,
-      "train_mae": 0.351190251538402,
-      "cv_mae": 0.3727815194716541,
-      "cv_ecart_type": 0.0154181893339661
+      "train_mae": 0.3519999078331896,
+      "cv_mae": 0.3712469529235469,
+      "cv_ecart_type": 0.014002545815434609
     },
     {
       "variante": "PV-DBOW",
       "dimensions": 15,
-      "train_mae": 0.3487394301477239,
-      "cv_mae": 0.3723934693069698,
-      "cv_ecart_type": 0.0162545659931188
+      "train_mae": 0.3492641242212954,
+      "cv_mae": 0.3693162623870183,
+      "cv_ecart_type": 0.015154191124675465
     },
     {
       "variante": "PV-DBOW",
       "dimensions": 20,
-      "train_mae": 0.3477441676856882,
-      "cv_mae": 0.3707624258286087,
-      "cv_ecart_type": 0.0166007608250312
+      "train_mae": 0.3478752318222913,
+      "cv_mae": 0.37040717059783257,
+      "cv_ecart_type": 0.015510519745760015
     },
     {
       "variante": "PV-DBOW",
       "dimensions": 50,
-      "train_mae": 0.3436551059040861,
-      "cv_mae": 0.3707523229528433,
-      "cv_ecart_type": 0.0176607748600622
+      "train_mae": 0.34498769382528305,
+      "cv_mae": 0.3689388523320825,
+      "cv_ecart_type": 0.0162346204764798
     },
     {
       "variante": "PV-DBOW",
       "dimensions": 100,
-      "train_mae": 0.3366949569984668,
-      "cv_mae": 0.3734422975399738,
-      "cv_ecart_type": 0.0187581838503302
+      "train_mae": 0.33706920957765546,
+      "cv_mae": 0.37101035304919777,
+      "cv_ecart_type": 0.0164557375940613
     },
     {
       "variante": "PV-DBOW",
       "dimensions": 150,
-      "train_mae": 0.3295762215331685,
-      "cv_mae": 0.382138996852275,
-      "cv_ecart_type": 0.0205969875443648
+      "train_mae": 0.3289226379332621,
+      "cv_mae": 0.37811188273088137,
+      "cv_ecart_type": 0.012229204966329076
     },
     {
       "variante": "PV-DBOW",
       "dimensions": 200,
-      "train_mae": 0.3216724570686457,
-      "cv_mae": 0.4010870038386608,
-      "cv_ecart_type": 0.0217743943381907
+      "train_mae": 0.3211781412416226,
+      "cv_mae": 0.39762800386746344,
+      "cv_ecart_type": 0.00759668923098748
     },
     {
       "variante": "PV-DBOW",
       "dimensions": 300,
-      "train_mae": 0.3002960506440128,
-      "cv_mae": 0.4568862386644204,
-      "cv_ecart_type": 0.025986220720515
+      "train_mae": 0.2997280047524211,
+      "cv_mae": 0.4552607381980754,
+      "cv_ecart_type": 0.021300466125472078
     },
     {
       "variante": "PV-DM",
       "dimensions": 1,
-      "train_mae": 0.3535019303768646,
-      "cv_mae": 0.3737708630611582,
-      "cv_ecart_type": 0.0166847493872356
+      "train_mae": 0.35403599988869033,
+      "cv_mae": 0.37137966981308645,
+      "cv_ecart_type": 0.014284179584994896
     },
     {
       "variante": "PV-DM",
       "dimensions": 2,
-      "train_mae": 0.3523207764595477,
-      "cv_mae": 0.3731733094207585,
-      "cv_ecart_type": 0.0169089194929561
+      "train_mae": 0.3528918086545266,
+      "cv_mae": 0.37033571767525875,
+      "cv_ecart_type": 0.014847802861410441
     },
     {
       "variante": "PV-DM",
       "dimensions": 3,
-      "train_mae": 0.3522215758233681,
-      "cv_mae": 0.3732508940824498,
-      "cv_ecart_type": 0.0167586575381738
+      "train_mae": 0.3524091581459505,
+      "cv_mae": 0.37077886008547767,
+      "cv_ecart_type": 0.015049600638347387
     },
     {
       "variante": "PV-DM",
       "dimensions": 5,
-      "train_mae": 0.3516835083613993,
-      "cv_mae": 0.3730704002965012,
-      "cv_ecart_type": 0.0159352233457056
+      "train_mae": 0.35237856707220594,
+      "cv_mae": 0.3708960189515846,
+      "cv_ecart_type": 0.014923532101553498
     },
     {
       "variante": "PV-DM",
       "dimensions": 10,
-      "train_mae": 0.3506773968351008,
-      "cv_mae": 0.3721240425607718,
-      "cv_ecart_type": 0.0155607232702352
+      "train_mae": 0.35086093291690335,
+      "cv_mae": 0.3705472578203207,
+      "cv_ecart_type": 0.014403752384444697
     },
     {
       "variante": "PV-DM",
       "dimensions": 15,
-      "train_mae": 0.3482595505885411,
-      "cv_mae": 0.3721230665810443,
-      "cv_ecart_type": 0.0160583141814773
+      "train_mae": 0.34957319656376373,
+      "cv_mae": 0.37091169654379075,
+      "cv_ecart_type": 0.01589820296719594
     },
     {
       "variante": "PV-DM",
       "dimensions": 20,
-      "train_mae": 0.3475162830994392,
-      "cv_mae": 0.3731427454727316,
-      "cv_ecart_type": 0.015551293668623
+      "train_mae": 0.3485510722372845,
+      "cv_mae": 0.3713271796541218,
+      "cv_ecart_type": 0.015035772781260594
     },
     {
       "variante": "PV-DM",
       "dimensions": 50,
-      "train_mae": 0.3428155965305355,
-      "cv_mae": 0.3743998076314084,
-      "cv_ecart_type": 0.0153822221923988
+      "train_mae": 0.3431441851142988,
+      "cv_mae": 0.3720608189430644,
+      "cv_ecart_type": 0.016580015305557975
     },
     {
       "variante": "PV-DM",
       "dimensions": 100,
-      "train_mae": 0.3339869943670782,
-      "cv_mae": 0.3836267322183542,
-      "cv_ecart_type": 0.0103910978119918
+      "train_mae": 0.33456999569298124,
+      "cv_mae": 0.38698935395027434,
+      "cv_ecart_type": 0.012443381942957358
     },
     {
       "variante": "PV-DM",
       "dimensions": 150,
-      "train_mae": 0.3260822009849677,
-      "cv_mae": 0.4003403593844165,
-      "cv_ecart_type": 0.016589464966398
+      "train_mae": 0.32698910211486076,
+      "cv_mae": 0.40639500051792854,
+      "cv_ecart_type": 0.015065729350700692
     },
     {
       "variante": "PV-DM",
       "dimensions": 200,
-      "train_mae": 0.3180326839478804,
-      "cv_mae": 0.4359916198387344,
-      "cv_ecart_type": 0.0235182590140302
+      "train_mae": 0.31752492510877456,
+      "cv_mae": 0.44371544634989296,
+      "cv_ecart_type": 0.02422980694173475
     },
     {
       "variante": "PV-DM",
       "dimensions": 300,
-      "train_mae": 0.2976789288936576,
-      "cv_mae": 0.6410977421969651,
-      "cv_ecart_type": 0.0769890534162489
+      "train_mae": 0.2974944921464731,
+      "cv_mae": 0.6034361639819187,
+      "cv_ecart_type": 0.08286704588197916
     }
   ],
   "validation_croisee": {
@@ -183,14 +183,14 @@
       "n_variables": 90,
       "reglage_retenu": "LinearRegression()",
       "validation_croisee": "GroupKFold",
-      "cv_mae_moyenne": 0.3760407088036949,
-      "cv_mae_ecart_type": 0.017152370520561386,
+      "cv_mae_moyenne": 0.37286878765720255,
+      "cv_mae_ecart_type": 0.01411021667734227,
       "cv_mae_par_bloc": [
-        0.3818706727195021,
-        0.3913924154862448,
-        0.34767159125322067,
-        0.3858197113007216,
-        0.3734491532587853
+        0.39179372261921896,
+        0.3566888487594617,
+        0.3740669462683273,
+        0.36175282804893494,
+        0.38004159259006975
       ],
       "train_mae": 0.3556961908265672
     },
@@ -200,14 +200,14 @@
       "n_variables": 91,
       "reglage_retenu": "LinearRegression()",
       "validation_croisee": "GroupKFold",
-      "cv_mae_moyenne": 0.3737267867763476,
-      "cv_mae_ecart_type": 0.016858445893349516,
+      "cv_mae_moyenne": 0.371118342963547,
+      "cv_mae_ecart_type": 0.014031490554457775,
       "cv_mae_par_bloc": [
-        0.3808720463483485,
-        0.38919622661008063,
-        0.3455029240745055,
-        0.380663722861135,
-        0.3723990139876682
+        0.39017214560289754,
+        0.35222255114908985,
+        0.3740272945449661,
+        0.36437585816561296,
+        0.37479386535516857
       ],
       "train_mae": 0.3532644305073609
     },
@@ -217,111 +217,62 @@
       "n_variables": 141,
       "reglage_retenu": "LinearRegression()",
       "validation_croisee": "GroupKFold",
-      "cv_mae_moyenne": 0.3707523229528433,
-      "cv_mae_ecart_type": 0.01766077486006225,
+      "cv_mae_moyenne": 0.3689388523320825,
+      "cv_mae_ecart_type": 0.0162346204764798,
       "cv_mae_par_bloc": [
-        0.3758595690645932,
-        0.3871469963126241,
-        0.3406868590004507,
-        0.3774981698168264,
-        0.37257002056972216
+        0.3930303887655622,
+        0.34953215454928227,
+        0.3709641224812129,
+        0.3596417838681954,
+        0.3715258119961599
       ],
       "train_mae": 0.344161659950386
-    },
-    "M0 + a_un_article (XGBoost)": {
-      "modele": "M0 + a_un_article (XGBoost)",
-      "algorithme": "XGBRegressor(learning_rate=0.05, max_depth=4, n_estimators=300)",
-      "n_variables": 91,
-      "reglage_retenu": "XGBRegressor(learning_rate=0.05, max_depth=4, n_estimators=300)",
-      "validation_croisee": "GroupKFold",
-      "cv_mae_moyenne": 0.3413690653298118,
-      "cv_mae_ecart_type": 0.013055215520958124,
-      "cv_mae_par_bloc": [
-        0.3405187442085959,
-        0.3621027986353094,
-        0.32637618366588245,
-        0.34160696251609113,
-        0.33624063762318007
-      ],
-      "train_mae": 0.25244856752222233
-    },
-    "M2 (XGBoost, Doc2Vec)": {
-      "modele": "M2 (XGBoost, Doc2Vec)",
-      "algorithme": "XGBRegressor(learning_rate=0.05, max_depth=4, n_estimators=300)",
-      "n_variables": 141,
-      "reglage_retenu": "XGBRegressor(learning_rate=0.05, max_depth=4, n_estimators=300)",
-      "validation_croisee": "GroupKFold",
-      "cv_mae_moyenne": 0.34318053215720434,
-      "cv_mae_ecart_type": 0.014637234970417051,
-      "cv_mae_par_bloc": [
-        0.3431085290735418,
-        0.36238177223205564,
-        0.32337616008411757,
-        0.3504412755792792,
-        0.33659492381702766
-      ],
-      "train_mae": 0.24669366959311745
     }
   },
   "controles": [
     {
-      "texte": "(b) texte retenu",
+      "texte": "texte retenu",
       "n_jeux": 501.0,
-      "mae_reference": 0.4427296940944738,
-      "mae_nouveau": 0.4414745587959857,
-      "gain_moyen": 0.0012551352984881796,
-      "ic95_bas": -0.011784582176417783,
-      "ic95_haut": 0.014294852773394142
+      "mae_reference": 0.4392657080031223,
+      "mae_nouveau": 0.44164114765009915,
+      "gain_moyen": -0.0023754396469768454,
+      "ic95_bas": -0.01540779420781692,
+      "ic95_haut": 0.01065691491386323
     },
     {
-      "texte": "(c) contrôle positif",
+      "texte": "contrôle positif",
       "n_jeux": 501.0,
-      "mae_reference": 0.4427296940944738,
-      "mae_nouveau": 0.4435166606702841,
-      "gain_moyen": -0.0007869665758102471,
-      "ic95_bas": -0.015545037488346923,
-      "ic95_haut": 0.01397110433672643
+      "mae_reference": 0.4392657080031223,
+      "mae_nouveau": 0.4486538820190232,
+      "gain_moyen": -0.009388174015900813,
+      "ic95_bas": -0.024606936800581604,
+      "ic95_haut": 0.005830588768779978
     },
     {
-      "texte": "(d) contrôle négatif",
+      "texte": "contrôle négatif",
       "n_jeux": 501.0,
-      "mae_reference": 0.4427296940944738,
-      "mae_nouveau": 0.46319918136114824,
-      "gain_moyen": -0.020469487266674403,
-      "ic95_bas": -0.032174138722909286,
-      "ic95_haut": -0.008764835810439521
+      "mae_reference": 0.4392657080031223,
+      "mae_nouveau": 0.46697495013381923,
+      "gain_moyen": -0.027709242130696865,
+      "ic95_bas": -0.03867334584228264,
+      "ic95_haut": -0.016745138419111093
     }
   ],
   "validation": [
     {
-      "modèle": "M0",
-      "validation_mae": 0.3683310017959206,
-      "validation_r2": 0.5342979162071086,
-      "mae_avec_texte": 0.3548681777500818
+      "index": "M0",
+      "MAE validation": 0.3683310017959206,
+      "MAE jeux avec texte": 0.3548681777500818
     },
     {
-      "modèle": "M0 + a_un_article",
-      "validation_mae": 0.36720124229920437,
-      "validation_r2": 0.5372076899536947,
-      "mae_avec_texte": 0.3547070386349298
+      "index": "M0 + a_un_article",
+      "MAE validation": 0.36720124229920437,
+      "MAE jeux avec texte": 0.3547070386349298
     },
     {
-      "modèle": "M2 (Doc2Vec)",
-      "validation_mae": 0.36651136032832166,
-      "validation_r2": 0.5402093043799889,
-      "mae_avec_texte": 0.35465736779866736
-    },
-    {
-      "modèle": "M0 + a_un_article (XGBoost)",
-      "validation_mae": 0.33511572669615897,
-      "validation_r2": 0.6086268134725307,
-      "mae_avec_texte": 0.30095350823159944
-    },
-    {
-      "modèle": "M2 (XGBoost, Doc2Vec)",
-      "validation_mae": 0.33860101569150697,
-      "validation_r2": 0.5977146650394898,
-      "mae_avec_texte": 0.32181709774469924
+      "index": "M2 (Doc2Vec)",
+      "MAE validation": 0.36651136032832166,
+      "MAE jeux avec texte": 0.35465736779866736
     }
   ]
 }
