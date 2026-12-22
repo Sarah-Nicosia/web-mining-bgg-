@@ -65,8 +65,8 @@ Il suit le cours de Data Science (MLSMM2151, chapitres 4 à 8).
 
 - **Trois blocs**, fixés une fois pour toutes (graine 42) : **entraînement** (environ 64 % des jeux), **validation** (environ 16 %), **test** (environ 20 %). Le découpage se fait **par groupes de jeux** : un jeu et ses rééditions (« Pandemic » et « Pandemic Legacy », « 7 Wonders » et « 7 Wonders Duel ») sont toujours dans le même bloc (`GroupShuffleSplit`), pour que le modèle ne puisse pas « reconnaître » en validation un jeu vu à l'entraînement. Le test est fermé à clé et ouvert une seule fois, dans le notebook 05.
 - **Référence naïve** : toujours répondre la note médiane de l'entraînement.
-- **Modèle de base M0** : une régression linéaire, référence simple et lisible (pas le meilleur modèle possible). Chaque modèle enrichi (M1, M2…) est comparé à M0 : seul le jeu de variables change. Au 03a, la même comparaison est refaite avec XGBoost, comme contrôle de robustesse (le gain du texte tient-il face à un modèle plus fort ?).
-- **Un seul pipeline** (`bgg.creer_pipeline`) : tout ce qui apprend quelque chose des données (médianes, liste des mécaniques, vocabulaire TF-IDF, SVD…) est réappris à chaque tour de la validation croisée.
+- **Modèle de base M0** : une régression linéaire, référence simple et lisible (pas le meilleur modèle possible). Chaque modèle enrichi (M1, M2…) est comparé à M0 : seul le jeu de variables change.
+- **Un seul pipeline** (`bgg.creer_pipeline`) : tout ce qui apprend quelque chose des données (médianes, liste des mécaniques, vocabulaire TF-IDF, axes de la PCA…) est réappris à chaque tour de la validation croisée.
 - **Validation croisée à 5 blocs par groupes** (`GroupKFold`) sur l'entraînement, annoncée avec sa moyenne **et** son écart-type : un gain plus petit que cet écart-type n'est pas une amélioration. Les modèles étant mesurés sur les mêmes blocs, on donne aussi le gain bloc par bloc et jeu par jeu, avec un intervalle de confiance.
 - Les réglages sont choisis en validation croisée ; le bloc de **validation** ne sert qu'**une fois** par modèle retenu.
 - `BGG Rank` est exclu (fuite : calculé à partir des notes) ; `Users Rated` et `Owned Users` aussi (popularité sur le site, pas une caractéristique du jeu). Les trois sont listées dans `bgg.LEAKY_COLUMNS`.
@@ -82,7 +82,7 @@ Les chiffres de la première exécution sont donnés pour mémoire. Le protocole
 | 2. Collecte Wikidata + Wikipedia (février 2021) | 02 | fait | 44,0 % des jeux dans Wikidata, 20,4 % reliés à un article ; 781 articles existaient fin février 2021 (18,2 %), 764 après le retrait de 17 articles hors sujet (17,8 %) |
 | 2b. Contrôle du corpus | 02b | fait | 1 207 phrases de succès retirées (57 % des descriptions) ; 88 jeux partagent 41 textes ; 1 réédition croisée (validation) ; jointure : 1 article manqué sur 100 jeux vérifiés à la main (intervalle de confiance à 95 % : de 0,03 % à 5,4 %) |
 | 2c. Auteurs, éditeurs, liens | 02c | à réexécuter (accès à Wikipedia), contrôle à la main à faire | |
-| 3a. Prétraitement commun + TF-IDF (M1) | 03a | fait | pas d'amélioration démontrée : MAE de validation 0,368 (SVD) et 0,363 (Ridge), contre 0,368 pour M0 et 0,367 pour M0 + `a_un_article` |
+| 3a. Prétraitement commun + TF-IDF (M1) | 03a | fait | pas d'amélioration démontrée : MAE de validation 0,368 (PCA) et 0,363 (Ridge), contre 0,368 pour M0 et 0,367 pour M0 + `a_un_article` |
 | 3b. Doc2Vec (M2) | 03b | à réexécuter, puis à adapter au pipeline | |
 | 3c. BERT + fine-tuning (M3) | 03c | à faire | |
 | 4. Link Analysis (graphe, mesures, Gephi) | 04a-c | 04a à réexécuter (et à adapter : il lit les liens des 17 articles hors sujet), 04b-c à faire | |
@@ -97,10 +97,7 @@ La validation croisée du 03a regroupe aussi les jeux qui partagent un article o
 | Référence naïve | aucune | | 0,550 | | |
 | M0 (régression linéaire) | Kaggle | 0,373 ± 0,014 | 0,368 | 0,534 | 0,355 |
 | M0 + `a_un_article` | Kaggle + présence d'un article | 0,371 ± 0,014 | 0,367 | 0,537 | 0,355 |
-| M1 (TF-IDF + SVD, 100 dimensions) | Kaggle + texte | 0,367 ± 0,017 | 0,368 | 0,544 | 0,366 |
+| M1 (TF-IDF + PCA, 100 dimensions) | Kaggle + texte | 0,367 ± 0,017 | 0,368 | 0,543 | 0,369 |
 | M1 (Ridge, TF-IDF complet, 3 481 racines) | Kaggle + texte | 0,365 ± 0,016 | 0,363 | 0,545 | 0,342 |
-| XGBoost, colonnes de M0 (contrôle de robustesse) | Kaggle | 0,342 ± 0,016 | 0,340 | 0,602 | 0,332 |
-| XGBoost, M0 + `a_un_article` | Kaggle + présence d'un article | 0,338 ± 0,015 | 0,335 | 0,609 | 0,301 |
-| M1 (XGBoost, TF-IDF + SVD) | Kaggle + texte | 0,340 ± 0,014 | 0,340 | 0,597 | 0,326 |
 
-**Lecture (03a)** : aucun modèle avec le texte ne fait mieux que sa référence au-delà de l'écart-type (0,014). Sur les 501 jeux d'entraînement avec texte, prédits hors bloc, le gain de M1 est de −0,002 (SVD, intervalle de −0,023 à +0,019) et de +0,009 (Ridge, de −0,008 à +0,025). Le contrôle négatif (textes mélangés entre les jeux) montre que les mots portent une information réelle sur le jeu décrit (+0,04 par rapport aux textes mélangés), mais elle recoupe en grande partie les colonnes Kaggle. XGBoost bat la régression linéaire sur les colonnes Kaggle (0,342 contre 0,373 en CV), et le texte ne l'aide pas non plus.
+**Lecture (03a)** : aucun modèle avec le texte ne fait mieux que sa référence au-delà de l'écart-type (0,014). Sur les 501 jeux d'entraînement avec texte, prédits hors bloc, le gain de M1 est de −0,002 (PCA, intervalle de −0,023 à +0,019) et de +0,009 (Ridge, de −0,008 à +0,025). Le contrôle négatif (textes mélangés entre les jeux) montre que les mots portent une information réelle sur le jeu décrit (+0,04 par rapport aux textes mélangés), mais elle recoupe en grande partie les colonnes Kaggle.

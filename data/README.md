@@ -39,6 +39,6 @@ Si le téléchargement Kaggle échoue, téléchargez le CSV à la main sur Kaggl
 | `processed/reeditions_croisees.csv` | 02b | jeux de validation et de test dont le texte est (presque) celui d'un jeu d'entraînement |
 | `processed/people_propre.csv` | 02c | auteurs et éditeurs nettoyés (clé, nom affiché, identifiant Wikidata) : entrée du graphe |
 | `processed/liens_jeux.csv` | 02c | liens entre articles de jeux, redirections résolues |
-| `processed/features_tfidf.csv` | 03a | variables TF-IDF + SVD de chaque jeu |
+| `processed/features_tfidf.csv` | 03a | variables TF-IDF + PCA de chaque jeu |
 
 L'ancien cache `raw/wiki_html/` (pages du site, version du jour) n'est plus utilisé : il peut être gardé pour mémoire ou supprimé.
