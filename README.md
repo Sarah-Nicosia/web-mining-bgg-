@@ -53,7 +53,7 @@ Une question de prédiction n'a de sens que si l'on sait **à quel moment** on p
 
 **Sur votre PC** : `pip install -r requirements.txt`, puis lancer les notebooks depuis le dossier `notebooks/` ; les données sont écrites dans `data/`.
 
-**Versions** : le code tourne avec Python 3.11 à 3.13 et scikit-learn 1.4 à 1.10. Mais pour que tout le groupe obtienne exactement les mêmes chiffres, il faut les mêmes versions : par exemple, `GroupKFold` ne forme pas les mêmes blocs de validation croisée avec scikit-learn 1.4 et 1.10. Figer les versions de Colab dans `requirements.txt` (la commande est en tête du fichier).
+**Versions** : le code tourne avec Python 3.11 à 3.13 et scikit-learn 1.4 à 1.10. Jusqu'à scikit-learn 1.8, `GroupKFold` ne forme pas toujours les mêmes blocs de validation croisée (son tri des groupes n'est pas stable) : `bgg.BlocsParGroupes` reprend le calcul de la 1.9 et donne les mêmes blocs avec toutes les versions. Pour obtenir exactement les mêmes chiffres, il reste prudent d'avoir les mêmes versions. Figer les versions de Colab dans `requirements.txt` (la commande est en tête du fichier).
 
 Le notebook 02 s'identifie auprès de Wikimedia avec l'URL de ce dépôt (`HEADERS`, dans `src/wiki.py`) : il n'y a rien à configurer, et aucune adresse personnelle ne doit être écrite dans le dépôt.
 
