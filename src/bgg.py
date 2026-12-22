@@ -26,7 +26,7 @@ Le protocole suit le cours de Data Science (MLSMM2151, chapitres 4 à 8) :
   son écart-type ; c'est elle qui sert à choisir les réglages ;
 - tout ce qui apprend quelque chose des données est DANS le pipeline
   (ch. 7.4 et 8.3) : médianes, mise à l'échelle, liste des mécaniques,
-  vocabulaire TF-IDF, axes SVD... ;
+  vocabulaire TF-IDF, axes de la PCA... ;
 - un écart plus petit que la dispersion n'est pas une amélioration (ch. 4.8).
 
 Le modèle de base suit l'ordre conseillé au chapitre 6 du cours : la baseline
@@ -50,7 +50,7 @@ import numpy as np
 import pandas as pd
 from sklearn.base import clone
 from sklearn.compose import ColumnTransformer
-from sklearn.decomposition import TruncatedSVD
+from sklearn.decomposition import PCA
 from sklearn.dummy import DummyRegressor
 from sklearn.ensemble import RandomForestRegressor
 from sklearn.feature_extraction.text import CountVectorizer, TfidfVectorizer
@@ -61,7 +61,7 @@ from sklearn.metrics import mean_absolute_error, r2_score, root_mean_squared_err
 from sklearn.model_selection import (GroupKFold, GroupShuffleSplit, KFold, cross_val_predict,
                                      cross_validate)
 from sklearn.pipeline import Pipeline, make_pipeline
-from sklearn.preprocessing import StandardScaler
+from sklearn.preprocessing import FunctionTransformer, StandardScaler
 
 # --------------------------------------------------------------------------
 # Constantes du protocole (à ne JAMAIS changer entre modèle de base et enrichi)
@@ -415,13 +415,22 @@ class TfidfTextesNonVides(TfidfVectorizer):
         return self.fit(raw_documents).transform(raw_documents)
 
 
+def en_tableau_plein(matrice):
+    """Matrice creuse -> tableau plein. La PCA centre les colonnes (elle retire leur
+    moyenne), ce qui remplit les zéros ; selon la version de scikit-learn, elle refuse
+    d'ailleurs une matrice creuse."""
+    return matrice.toarray() if hasattr(matrice, "toarray") else np.asarray(matrice)
+
+
 def branche_texte(min_df=5, max_df=0.5, n_composantes=None):
-    """La branche « texte » du pipeline : TF-IDF, suivi d'une SVD si n_composantes est donné."""
+    """La branche « texte » du pipeline : TF-IDF, suivi d'une PCA (cours DS, ch. 10)
+    si n_composantes est donné."""
     tfidf = TfidfTextesNonVides(analyzer=identite, min_df=min_df, max_df=max_df)
     if n_composantes is None:
         return tfidf
     return Pipeline([("tfidf", tfidf),
-                     ("svd", TruncatedSVD(n_components=n_composantes, random_state=SEED))])
+                     ("dense", FunctionTransformer(en_tableau_plein, accept_sparse=True, feature_names_out="one-to-one")),
+                     ("pca", PCA(n_components=n_composantes, random_state=SEED))])
 
 
 def creer_preparation(colonnes_numeriques=None, indicateurs_manquants=False, texte=None):
@@ -457,7 +466,7 @@ def creer_preparation(colonnes_numeriques=None, indicateurs_manquants=False, tex
     if texte is not None:
         branches.append(("texte", texte, "jetons"))
     # Matrice dense, sauf avec le TF-IDF complet (des milliers de colonnes, presque toutes
-    # à zéro) : elle est alors creuse. Avec la SVD (quelques dizaines de colonnes), elle
+    # à zéro) : elle est alors creuse. Avec la PCA (quelques dizaines de colonnes), elle
     # reste dense : la régression linéaire est exacte et XGBoost lit les zéros comme des
     # zéros (dans une matrice creuse, il les traite comme des valeurs manquantes).
     creuse = isinstance(texte, TfidfVectorizer)
