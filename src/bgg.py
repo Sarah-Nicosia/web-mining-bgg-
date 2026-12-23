@@ -80,7 +80,7 @@ FICHIER_SPLIT = "split.csv"
 # exactement la convention des notebooks du cours.
 DDOF_ECART_TYPE = 1
 
-# Règles fixes testées au notebook 01 (étape 2) : gardées seulement si la
+# Règles fixes testées au notebook 01 (étapes 5 et 8) : gardées seulement si la
 # validation croisée le justifie. Ce sont des règles écrites à l'avance, jeu par
 # jeu, qui n'apprennent rien des données : elles peuvent être appliquées avant
 # le pipeline (cours DS, ch. 7.4).
@@ -128,7 +128,7 @@ COLONNES_M0 = NUMERIC_FEATURES + ["n_mechanics", "mecaniques_inconnues", "domain
 # Building », « I Cut You Choose ») ; le troisième garde la sienne : « Worker Placement,
 # Different Worker Types » (52 jeux). Couper sur toutes les virgules en ferait
 # « Worker Placement » (que ces jeux ont déjà) et « Different Worker Types ». On protège
-# ces noms avant de couper (contrôle au notebook 01, étape 9) ; garder les trois
+# ces noms avant de couper ; garder les trois
 # protège aussi une autre version du fichier qui aurait gardé les virgules.
 NOMS_AVEC_VIRGULE = [
     "Deck, Bag, and Pool Building",
