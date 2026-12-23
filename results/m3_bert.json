@@ -1,5 +1,6 @@
 {
-  "modele_bert": "all-MiniLM-L6-v2 (gelé, 384 dimensions, 256 tokens au plus)",
+  "modele_bert": "all-MiniLM-L6-v2",
+  "modele_fine_tuning": "distilbert-base-uncased",
   "part_textes_coupes": 0.8343313373253493,
   "validation_croisee": {
     "Référence (Ridge)": {
@@ -35,12 +36,29 @@
         0.37261080099888616
       ],
       "train_mae": 0.3401572387733634
+    },
+    "M3b (BERT réentraîné + Ridge)": {
+      "modele": "M3b (BERT réentraîné + Ridge)",
+      "algorithme": "Ridge(alpha=0.01)",
+      "n_variables": 92,
+      "reglage_retenu": "Ridge(alpha=0.01)",
+      "validation_croisee": "GroupKFold",
+      "cv_mae_moyenne": 0.3714320155725606,
+      "cv_mae_ecart_type": 0.013991218546435398,
+      "cv_mae_par_bloc": [
+        0.39080313262777044,
+        0.35286406808105675,
+        0.37408665438314487,
+        0.3647039810084764,
+        0.37470224176235445
+      ],
+      "train_mae": 0.3532417585707749
     }
   },
   "controles": [
     {
-      "texte": "(b) texte retenu",
-      "n_jeux": 501,
+      "texte": "texte normal",
+      "n_jeux": 501.0,
       "mae_reference": 0.4392652056094189,
       "mae_nouveau": 0.4391913315771604,
       "gain_moyen": 7.387403225853367e-05,
@@ -48,8 +66,8 @@
       "ic95_haut": 0.012204795744344356
     },
     {
-      "texte": "(c) contrôle positif : + réception",
-      "n_jeux": 501,
+      "texte": "contrôle positif",
+      "n_jeux": 501.0,
       "mae_reference": 0.4392652056094189,
       "mae_nouveau": 0.4358051597899188,
       "gain_moyen": 0.003460045819500194,
@@ -57,8 +75,8 @@
       "ic95_haut": 0.015772116467132603
     },
     {
-      "texte": "(d) contrôle négatif : textes mélangés",
-      "n_jeux": 501,
+      "texte": "contrôle négatif",
+      "n_jeux": 501.0,
       "mae_reference": 0.4392652056094189,
       "mae_nouveau": 0.4484070782621127,
       "gain_moyen": -0.009141872652693762,
@@ -66,6 +84,19 @@
       "ic95_haut": -0.0003547030566641834
     }
   ],
+  "fine_tuning": {
+    "mae_mediane": 0.6580838323353293,
+    "mae_bert_seul": 0.515173531838811,
+    "mae_reference": 0.4392652056094189,
+    "gain_par_jeu": {
+      "n_jeux": 501,
+      "mae_reference": 0.4392652056094189,
+      "mae_nouveau": 0.44017711752117056,
+      "gain_moyen": -0.000911911911751622,
+      "ic95_bas": -0.0026209396784588326,
+      "ic95_haut": 0.0007971158549555887
+    }
+  },
   "validation": [
     {
       "modèle": "M0",
@@ -86,16 +117,10 @@
       "mae_avec_texte": 0.35674106501846037
     },
     {
-      "modèle": "M1 (Ridge, TF-IDF complet)",
-      "validation_mae": 0.3633922835277175,
-      "validation_r2": 0.5450497999908701,
-      "mae_avec_texte": 0.3422058739159755
-    },
-    {
-      "modèle": "M2 (Doc2Vec)",
-      "validation_mae": 0.36651136032832166,
-      "validation_r2": 0.5402093043799889,
-      "mae_avec_texte": 0.35465736779866736
+      "modèle": "M3b (BERT réentraîné + Ridge)",
+      "validation_mae": 0.36732307541271003,
+      "validation_r2": 0.5371293748758712,
+      "mae_avec_texte": 0.35501703557749065
     }
   ]
 }
