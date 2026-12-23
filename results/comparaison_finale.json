@@ -1,0 +1,559 @@
+{
+  "reference_naive": {
+    "mae": 0.5495189504373177,
+    "rmse": 0.7374158053438002,
+    "r2": -0.0009580130595772118
+  },
+  "modeles_du_groupe": [
+    {
+      "modèle": "M0 (Kaggle)",
+      "variables": 90,
+      "MAE CV": 0.37286878765720255,
+      "écart-type CV": 0.014110216677342297,
+      "gain sur M0": 0.0,
+      "blocs gagnés": 0,
+      "MAE validation": 0.36833100179592054
+    },
+    {
+      "modèle": "M1 (TF-IDF, PCA)",
+      "variables": 191,
+      "MAE CV": 0.3667372181587437,
+      "écart-type CV": 0.01723095298077866,
+      "gain sur M0": 0.006131569498458833,
+      "blocs gagnés": 4,
+      "MAE validation": 0.3683019733741974
+    },
+    {
+      "modèle": "M1 (TF-IDF, Ridge)",
+      "variables": 3572,
+      "MAE CV": 0.36493883182175335,
+      "écart-type CV": 0.015795059002238803,
+      "gain sur M0": 0.007929955835449231,
+      "blocs gagnés": 5,
+      "MAE validation": 0.3633922835277175
+    },
+    {
+      "modèle": "M2 (Doc2Vec)",
+      "variables": 141,
+      "MAE CV": 0.3689388523320825,
+      "écart-type CV": 0.0162346204764798,
+      "gain sur M0": 0.003929935325120026,
+      "blocs gagnés": 4,
+      "MAE validation": 0.36651136032832166
+    },
+    {
+      "modèle": "M3 (BERT)",
+      "variables": 475,
+      "MAE CV": 0.369353871518988,
+      "écart-type CV": 0.015221325672091439,
+      "gain sur M0": 0.0035149161382146076,
+      "blocs gagnés": 4,
+      "MAE validation": 0.36637355364578744
+    },
+    {
+      "modèle": "M4 (graphe)",
+      "variables": 96,
+      "MAE CV": 0.3704148414333634,
+      "écart-type CV": 0.013033060017107141,
+      "gain sur M0": 0.002453946223839154,
+      "blocs gagnés": 3,
+      "MAE validation": 0.3677054683252746
+    }
+  ],
+  "ablation": [
+    {
+      "modèle": "M0",
+      "alpha": 0.01,
+      "variables": 90,
+      "MAE CV": 0.3728688337981393,
+      "écart-type CV": 0.014110466685035922,
+      "gain sur M0": 0.0,
+      "blocs gagnés": 0
+    },
+    {
+      "modèle": "M0 + a_un_article",
+      "alpha": 0.01,
+      "variables": 91,
+      "MAE CV": 0.37111837770727185,
+      "écart-type CV": 0.0140316310604166,
+      "gain sur M0": 0.0017504560908673695,
+      "blocs gagnés": 4
+    },
+    {
+      "modèle": "M0 + texte",
+      "alpha": 1.0,
+      "variables": 3572,
+      "MAE CV": 0.36493883182175335,
+      "écart-type CV": 0.015795059002238803,
+      "gain sur M0": 0.007930001976385936,
+      "blocs gagnés": 5
+    },
+    {
+      "modèle": "M0 + graphe_present",
+      "alpha": 1.0,
+      "variables": 91,
+      "MAE CV": 0.3693267451322032,
+      "écart-type CV": 0.013514045084746653,
+      "gain sur M0": 0.003542088665936083,
+      "blocs gagnés": 4
+    },
+    {
+      "modèle": "M0 + graphe",
+      "alpha": 10.0,
+      "variables": 96,
+      "MAE CV": 0.37021100741932933,
+      "écart-type CV": 0.013322890028714078,
+      "gain sur M0": 0.002657826378809969,
+      "blocs gagnés": 3
+    },
+    {
+      "modèle": "M0 + texte + graphe",
+      "alpha": 1.0,
+      "variables": 3578,
+      "MAE CV": 0.3644955323794635,
+      "écart-type CV": 0.013392087185854478,
+      "gain sur M0": 0.008373301418675682,
+      "blocs gagnés": 5
+    }
+  ],
+  "validation_croisee": {
+    "M0": {
+      "modele": "M0",
+      "algorithme": "Ridge(alpha=0.01)",
+      "n_variables": 90,
+      "reglage_retenu": "Ridge(alpha=0.01)",
+      "validation_croisee": "GroupKFold",
+      "cv_mae_moyenne": 0.3728688337981393,
+      "cv_mae_ecart_type": 0.014110466685035922,
+      "cv_mae_par_bloc": [
+        0.3917938298336132,
+        0.35668882812821573,
+        0.37406705753434266,
+        0.36175220588866297,
+        0.38004224760586175
+      ],
+      "train_mae": 0.3556962701165137
+    },
+    "M0 + a_un_article": {
+      "modele": "M0 + a_un_article",
+      "algorithme": "Ridge(alpha=0.01)",
+      "n_variables": 91,
+      "reglage_retenu": "Ridge(alpha=0.01)",
+      "validation_croisee": "GroupKFold",
+      "cv_mae_moyenne": 0.37111837770727185,
+      "cv_mae_ecart_type": 0.0140316310604166,
+      "cv_mae_par_bloc": [
+        0.3901722307236929,
+        0.3522224820412096,
+        0.37402729754356434,
+        0.36437543766872493,
+        0.3747944405591677
+      ],
+      "train_mae": 0.35326452488855153
+    },
+    "M0 + texte": {
+      "modele": "M0 + texte",
+      "algorithme": "Ridge(alpha=1)",
+      "n_variables": 3572,
+      "reglage_retenu": "Ridge(alpha=1)",
+      "validation_croisee": "GroupKFold",
+      "cv_mae_moyenne": 0.36493883182175335,
+      "cv_mae_ecart_type": 0.015795059002238803,
+      "cv_mae_par_bloc": [
+        0.38877586693387417,
+        0.3447786493176414,
+        0.3644866484380938,
+        0.3603352902303187,
+        0.3663177041888386
+      ],
+      "train_mae": 0.3145838588374827
+    },
+    "M0 + graphe_present": {
+      "modele": "M0 + graphe_present",
+      "algorithme": "Ridge(alpha=1)",
+      "n_variables": 91,
+      "reglage_retenu": "Ridge(alpha=1)",
+      "validation_croisee": "GroupKFold",
+      "cv_mae_moyenne": 0.3693267451322032,
+      "cv_mae_ecart_type": 0.013514045084746653,
+      "cv_mae_par_bloc": [
+        0.3848473752896744,
+        0.350466924081441,
+        0.3774527568238658,
+        0.36162080449933476,
+        0.3722458649667
+      ],
+      "train_mae": 0.351442891367543
+    },
+    "M0 + graphe": {
+      "modele": "M0 + graphe",
+      "algorithme": "Ridge(alpha=10)",
+      "n_variables": 96,
+      "reglage_retenu": "Ridge(alpha=10)",
+      "validation_croisee": "GroupKFold",
+      "cv_mae_moyenne": 0.37021100741932933,
+      "cv_mae_ecart_type": 0.013322890028714078,
+      "cv_mae_par_bloc": [
+        0.38536628682218127,
+        0.35175507422132535,
+        0.3775451526989193,
+        0.36195850121340206,
+        0.3744300221408185
+      ],
+      "train_mae": 0.35139037209356516
+    },
+    "M0 + texte + graphe": {
+      "modele": "M0 + texte + graphe",
+      "algorithme": "Ridge(alpha=1)",
+      "n_variables": 3578,
+      "reglage_retenu": "Ridge(alpha=1)",
+      "validation_croisee": "GroupKFold",
+      "cv_mae_moyenne": 0.3644955323794635,
+      "cv_mae_ecart_type": 0.013392087185854478,
+      "cv_mae_par_bloc": [
+        0.38439592482362084,
+        0.34807455184734076,
+        0.3664313397011998,
+        0.3577069837747658,
+        0.36586886175039074
+      ],
+      "train_mae": 0.312250396917981
+    }
+  },
+  "gains_par_jeu": {
+    "M0 + a_un_article": {
+      "tous": {
+        "n_jeux": 2750,
+        "mae_reference": 0.3728688337981393,
+        "mae_nouveau": 0.3711183777072719,
+        "gain_moyen": 0.0017504560908673625,
+        "ic95_bas": -0.00013402057484192243,
+        "ic95_haut": 0.0036349327565766473
+      },
+      "avec un texte": {
+        "n_jeux": 501,
+        "mae_reference": 0.4447176097908821,
+        "mae_nouveau": 0.4392652056094189,
+        "gain_moyen": 0.005452404181463177,
+        "ic95_bas": -0.0033298309601948652,
+        "ic95_haut": 0.01423463932312122
+      },
+      "dans le graphe": {
+        "n_jeux": 645,
+        "mae_reference": 0.41213773640111556,
+        "mae_nouveau": 0.40956508273807857,
+        "gain_moyen": 0.002572653663037031,
+        "ic95_bas": -0.00399637001611216,
+        "ic95_haut": 0.009141677342186221
+      },
+      "sans donnée web": {
+        "n_jeux": 2043,
+        "mae_reference": 0.3588507177160349,
+        "mae_nouveau": 0.35746355876003416,
+        "gain_moyen": 0.0013871589560007058,
+        "ic95_bas": -1.9749046238117613e-05,
+        "ic95_haut": 0.002794066958239529
+      }
+    },
+    "M0 + texte": {
+      "tous": {
+        "n_jeux": 2750,
+        "mae_reference": 0.3728688337981393,
+        "mae_nouveau": 0.3649388318217533,
+        "gain_moyen": 0.007930001976385943,
+        "ic95_bas": 0.0040741700974168266,
+        "ic95_haut": 0.01178583385535506
+      },
+      "avec un texte": {
+        "n_jeux": 501,
+        "mae_reference": 0.4447176097908821,
+        "mae_nouveau": 0.4304434516645733,
+        "gain_moyen": 0.014274158126308802,
+        "ic95_bas": -0.0041637980274591355,
+        "ic95_haut": 0.03271211428007674
+      },
+      "dans le graphe": {
+        "n_jeux": 645,
+        "mae_reference": 0.41213773640111556,
+        "mae_nouveau": 0.39921626344952127,
+        "gain_moyen": 0.0129214729515943,
+        "ic95_bas": -0.001005342909910889,
+        "ic95_haut": 0.02684828881309949
+      },
+      "sans donnée web": {
+        "n_jeux": 2043,
+        "mae_reference": 0.3588507177160349,
+        "mae_nouveau": 0.35232434924711625,
+        "gain_moyen": 0.006526368468918655,
+        "ic95_bas": 0.004010415261941541,
+        "ic95_haut": 0.009042321675895769
+      }
+    },
+    "M0 + graphe_present": {
+      "tous": {
+        "n_jeux": 2750,
+        "mae_reference": 0.3728688337981393,
+        "mae_nouveau": 0.36932674513220315,
+        "gain_moyen": 0.0035420886659361123,
+        "ic95_bas": 0.0010254107376655238,
+        "ic95_haut": 0.006058766594206701
+      },
+      "avec un texte": {
+        "n_jeux": 501,
+        "mae_reference": 0.4447176097908821,
+        "mae_nouveau": 0.4404198355857892,
+        "gain_moyen": 0.004297774205092983,
+        "ic95_bas": -0.004989776644707712,
+        "ic95_haut": 0.013585325054893679
+      },
+      "dans le graphe": {
+        "n_jeux": 645,
+        "mae_reference": 0.41213773640111556,
+        "mae_nouveau": 0.398115757054992,
+        "gain_moyen": 0.014021979346123575,
+        "ic95_bas": 0.005139068818069666,
+        "ic95_haut": 0.022904889874177485
+      },
+      "sans donnée web": {
+        "n_jeux": 2043,
+        "mae_reference": 0.3588507177160349,
+        "mae_nouveau": 0.3578464569453922,
+        "gain_moyen": 0.0010042607706426674,
+        "ic95_bas": -0.0009201375133964372,
+        "ic95_haut": 0.0029286590546817723
+      }
+    },
+    "M0 + graphe": {
+      "tous": {
+        "n_jeux": 2750,
+        "mae_reference": 0.3728688337981393,
+        "mae_nouveau": 0.3702110074193293,
+        "gain_moyen": 0.002657826378809971,
+        "ic95_bas": -9.03715644930388e-05,
+        "ic95_haut": 0.005406024322112981
+      },
+      "avec un texte": {
+        "n_jeux": 501,
+        "mae_reference": 0.4447176097908821,
+        "mae_nouveau": 0.44409323728223854,
+        "gain_moyen": 0.0006243725086436119,
+        "ic95_bas": -0.009930615653138948,
+        "ic95_haut": 0.01117936067042617
+      },
+      "dans le graphe": {
+        "n_jeux": 645,
+        "mae_reference": 0.41213773640111556,
+        "mae_nouveau": 0.4016622382684993,
+        "gain_moyen": 0.010475498132616232,
+        "ic95_bas": 0.00042984421273299656,
+        "ic95_haut": 0.020521152052499467
+      },
+      "sans donnée web": {
+        "n_jeux": 2043,
+        "mae_reference": 0.3588507177160349,
+        "mae_nouveau": 0.35797130003250927,
+        "gain_moyen": 0.0008794176835255716,
+        "ic95_bas": -0.0010329368083392427,
+        "ic95_haut": 0.002791772175390386
+      }
+    },
+    "M0 + texte + graphe": {
+      "tous": {
+        "n_jeux": 2750,
+        "mae_reference": 0.3728688337981393,
+        "mae_nouveau": 0.3644955323794636,
+        "gain_moyen": 0.008373301418675672,
+        "ic95_bas": 0.00398527551110909,
+        "ic95_haut": 0.012761327326242255
+      },
+      "avec un texte": {
+        "n_jeux": 501,
+        "mae_reference": 0.4447176097908821,
+        "mae_nouveau": 0.43686348602247455,
+        "gain_moyen": 0.007854123768407564,
+        "ic95_bas": -0.011683717617526429,
+        "ic95_haut": 0.027391965154341558
+      },
+      "dans le graphe": {
+        "n_jeux": 645,
+        "mae_reference": 0.41213773640111556,
+        "mae_nouveau": 0.3940122220468091,
+        "gain_moyen": 0.01812551435430648,
+        "ic95_bas": 0.0023676127108329635,
+        "ic95_haut": 0.03388341599778
+      },
+      "sans donnée web": {
+        "n_jeux": 2043,
+        "mae_reference": 0.3588507177160349,
+        "mae_nouveau": 0.35299783535069906,
+        "gain_moyen": 0.0058528823653357645,
+        "ic95_bas": 0.002957948042967906,
+        "ic95_haut": 0.008747816687703623
+      }
+    }
+  },
+  "m0_appris_sans_certains_jeux": {
+    "les classiques": {
+      "n_jeux": 2043,
+      "mae_reference": 0.3588507177160349,
+      "mae_nouveau": 0.35171015895850194,
+      "gain_moyen": 0.007140558757532951,
+      "ic95_bas": 0.0040768319889890915,
+      "ic95_haut": 0.010204285526076811
+    },
+    "les autres jeux du web": {
+      "n_jeux": 2043,
+      "mae_reference": 0.3588507177160349,
+      "mae_nouveau": 0.3600720182466937,
+      "gain_moyen": -0.001221300530658864,
+      "ic95_bas": -0.004855842072374645,
+      "ic95_haut": 0.0024132410110569175
+    }
+  },
+  "modele_final": "M0 + texte + graphe",
+  "validation": {
+    "Référence naïve": {
+      "mae": 0.5495189504373177,
+      "rmse": 0.7374158053438002,
+      "r2": -0.0009580130595772118
+    },
+    "M0": {
+      "mae": 0.3683311018594205,
+      "rmse": 0.5029893237009492,
+      "r2": 0.5342975626106737
+    },
+    "M0 + texte + graphe": {
+      "mae": 0.3625847420204925,
+      "rmse": 0.49641753333228805,
+      "r2": 0.5463873037903153
+    }
+  },
+  "gains_validation": {
+    "tous les jeux": {
+      "n_jeux": 686,
+      "mae_reference": 0.3683311018594205,
+      "mae_nouveau": 0.3625847420204925,
+      "gain_moyen": 0.005746359838927982,
+      "ic95_bas": -0.00190074865522587,
+      "ic95_haut": 0.013393468333081835
+    },
+    "avec donnée web": {
+      "n_jeux": 178,
+      "mae_reference": 0.3390612817353171,
+      "mae_nouveau": 0.33036288971540095,
+      "gain_moyen": 0.008698392019916177,
+      "ic95_bas": -0.017378780130811046,
+      "ic95_haut": 0.0347755641706434
+    },
+    "sans donnée web": {
+      "n_jeux": 508,
+      "mae_reference": 0.37858706245408663,
+      "mae_nouveau": 0.37387507609589865,
+      "gain_moyen": 0.004711986358188025,
+      "ic95_bas": -0.000752424318895494,
+      "ic95_haut": 0.010176397035271543
+    }
+  },
+  "importance": [
+    {
+      "famille": "Année de sortie",
+      "tous les jeux": 0.127626948016903,
+      "jeux avec un texte": 0.16989096075143809,
+      "jeux du graphe": 0.16527177978557644
+    },
+    {
+      "famille": "Complexité",
+      "tous les jeux": 0.11033140532142573,
+      "jeux avec un texte": 0.11703310580681017,
+      "jeux du graphe": 0.1153676134895956
+    },
+    {
+      "famille": "Mécaniques",
+      "tous les jeux": 0.05127064985821785,
+      "jeux avec un texte": 0.05580762406456653,
+      "jeux du graphe": 0.05906214645181757
+    },
+    {
+      "famille": "Texte (web)",
+      "tous les jeux": 0.011374732828011309,
+      "jeux avec un texte": 0.030275990225257534,
+      "jeux du graphe": 0.022491061722015437
+    },
+    {
+      "famille": "Domaines",
+      "tous les jeux": 0.010373945782567492,
+      "jeux avec un texte": 0.007522615768982024,
+      "jeux du graphe": 0.0053048389318273
+    },
+    {
+      "famille": "Graphe (web)",
+      "tous les jeux": 0.006995825875257733,
+      "jeux avec un texte": 0.008227659653051007,
+      "jeux du graphe": 0.015772453761926104
+    },
+    {
+      "famille": "Durée",
+      "tous les jeux": 0.0036533859055369574,
+      "jeux avec un texte": 0.004771224188918688,
+      "jeux du graphe": 0.0004640665714049248
+    },
+    {
+      "famille": "Nombre de joueurs",
+      "tous les jeux": 0.0012604258633038053,
+      "jeux avec un texte": 0.0018836595860096306,
+      "jeux du graphe": 0.001131807459279079
+    },
+    {
+      "famille": "Âge minimum",
+      "tous les jeux": -0.00023214473227477014,
+      "jeux avec un texte": 0.0006325423195424919,
+      "jeux du graphe": 7.865942164278084e-05
+    }
+  ],
+  "test": [
+    {
+      "modele": "Référence naïve",
+      "test_mae": 0.5874593967517401,
+      "test_rmse": 0.7713545352336512,
+      "test_r2": -0.01172197009706566
+    },
+    {
+      "modele": "M0",
+      "test_mae": 0.3804949673486064,
+      "test_rmse": 0.4961710574280781,
+      "test_r2": 0.5813838672115375
+    },
+    {
+      "modele": "M0 + texte + graphe",
+      "test_mae": 0.37370681644166,
+      "test_rmse": 0.4880152917990189,
+      "test_r2": 0.5950326895399967
+    }
+  ],
+  "gains_test": {
+    "tous les jeux": {
+      "n_jeux": 862,
+      "mae_reference": 0.3804949673486064,
+      "mae_nouveau": 0.37370681644166,
+      "gain_moyen": 0.006788150906946414,
+      "ic95_bas": -0.0008018389825798101,
+      "ic95_haut": 0.014378140796472639
+    },
+    "avec donnée web": {
+      "n_jeux": 217,
+      "mae_reference": 0.3819265513223601,
+      "mae_nouveau": 0.3706222780503156,
+      "gain_moyen": 0.011304273272044462,
+      "ic95_bas": -0.014472133908382137,
+      "ic95_haut": 0.03708068045247106
+    },
+    "sans donnée web": {
+      "n_jeux": 645,
+      "mae_reference": 0.38001333367061485,
+      "mae_nouveau": 0.37474456036556963,
+      "gain_moyen": 0.0052687733050452105,
+      "ic95_bas": -3.590674303599259e-05,
+      "ic95_haut": 0.010573453353126414
+    }
+  }
+}
