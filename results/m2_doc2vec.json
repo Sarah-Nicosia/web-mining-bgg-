@@ -10,170 +10,170 @@
     {
       "variante": "PV-DBOW",
       "dimensions": 1,
-      "train_mae": 0.35406874333159055,
+      "train_mae": 0.3540687433315905,
       "cv_mae": 0.3713719443879689,
-      "cv_ecart_type": 0.014190402935268832
+      "cv_ecart_type": 0.0141904029352688
     },
     {
       "variante": "PV-DBOW",
       "dimensions": 2,
-      "train_mae": 0.35266366892004936,
+      "train_mae": 0.3526636689200493,
       "cv_mae": 0.3701973849250938,
-      "cv_ecart_type": 0.015167320206494429
+      "cv_ecart_type": 0.0151673202064944
     },
     {
       "variante": "PV-DBOW",
       "dimensions": 3,
-      "train_mae": 0.35248799280185206,
+      "train_mae": 0.352487992801852,
       "cv_mae": 0.3708496885657248,
-      "cv_ecart_type": 0.015418609584593556
+      "cv_ecart_type": 0.0154186095845935
     },
     {
       "variante": "PV-DBOW",
       "dimensions": 5,
       "train_mae": 0.3527006075813095,
-      "cv_mae": 0.37188080292373443,
-      "cv_ecart_type": 0.015485968806604364
+      "cv_mae": 0.3718808029237344,
+      "cv_ecart_type": 0.0154859688066043
     },
     {
       "variante": "PV-DBOW",
       "dimensions": 10,
       "train_mae": 0.3519999078331896,
       "cv_mae": 0.3712469529235469,
-      "cv_ecart_type": 0.014002545815434609
+      "cv_ecart_type": 0.0140025458154346
     },
     {
       "variante": "PV-DBOW",
       "dimensions": 15,
       "train_mae": 0.3492641242212954,
       "cv_mae": 0.3693162623870183,
-      "cv_ecart_type": 0.015154191124675465
+      "cv_ecart_type": 0.0151541911246754
     },
     {
       "variante": "PV-DBOW",
       "dimensions": 20,
       "train_mae": 0.3478752318222913,
-      "cv_mae": 0.37040717059783257,
-      "cv_ecart_type": 0.015510519745760015
+      "cv_mae": 0.3704071705978325,
+      "cv_ecart_type": 0.01551051974576
     },
     {
       "variante": "PV-DBOW",
       "dimensions": 50,
-      "train_mae": 0.34498769382528305,
+      "train_mae": 0.344987693825283,
       "cv_mae": 0.3689388523320825,
       "cv_ecart_type": 0.0162346204764798
     },
     {
       "variante": "PV-DBOW",
       "dimensions": 100,
-      "train_mae": 0.33706920957765546,
-      "cv_mae": 0.37101035304919777,
+      "train_mae": 0.3370692095776554,
+      "cv_mae": 0.3710103530491977,
       "cv_ecart_type": 0.0164557375940613
     },
     {
       "variante": "PV-DBOW",
       "dimensions": 150,
       "train_mae": 0.3289226379332621,
-      "cv_mae": 0.37811188273088137,
-      "cv_ecart_type": 0.012229204966329076
+      "cv_mae": 0.3781118827308813,
+      "cv_ecart_type": 0.012229204966329
     },
     {
       "variante": "PV-DBOW",
       "dimensions": 200,
       "train_mae": 0.3211781412416226,
-      "cv_mae": 0.39762800386746344,
-      "cv_ecart_type": 0.00759668923098748
+      "cv_mae": 0.3976280038674634,
+      "cv_ecart_type": 0.0075966892309874
     },
     {
       "variante": "PV-DBOW",
       "dimensions": 300,
       "train_mae": 0.2997280047524211,
       "cv_mae": 0.4552607381980754,
-      "cv_ecart_type": 0.021300466125472078
+      "cv_ecart_type": 0.021300466125472
     },
     {
       "variante": "PV-DM",
       "dimensions": 1,
-      "train_mae": 0.35403599988869033,
-      "cv_mae": 0.37137966981308645,
-      "cv_ecart_type": 0.014284179584994896
+      "train_mae": 0.3540359998886903,
+      "cv_mae": 0.3713796698130864,
+      "cv_ecart_type": 0.0142841795849948
     },
     {
       "variante": "PV-DM",
       "dimensions": 2,
       "train_mae": 0.3528918086545266,
-      "cv_mae": 0.37033571767525875,
-      "cv_ecart_type": 0.014847802861410441
+      "cv_mae": 0.3703357176752587,
+      "cv_ecart_type": 0.0148478028614104
     },
     {
       "variante": "PV-DM",
       "dimensions": 3,
       "train_mae": 0.3524091581459505,
-      "cv_mae": 0.37077886008547767,
-      "cv_ecart_type": 0.015049600638347387
+      "cv_mae": 0.3707788600854776,
+      "cv_ecart_type": 0.0150496006383473
     },
     {
       "variante": "PV-DM",
       "dimensions": 5,
-      "train_mae": 0.35237856707220594,
+      "train_mae": 0.3523785670722059,
       "cv_mae": 0.3708960189515846,
-      "cv_ecart_type": 0.014923532101553498
+      "cv_ecart_type": 0.0149235321015534
     },
     {
       "variante": "PV-DM",
       "dimensions": 10,
-      "train_mae": 0.35086093291690335,
+      "train_mae": 0.3508609329169033,
       "cv_mae": 0.3705472578203207,
-      "cv_ecart_type": 0.014403752384444697
+      "cv_ecart_type": 0.0144037523844446
     },
     {
       "variante": "PV-DM",
       "dimensions": 15,
-      "train_mae": 0.34957319656376373,
-      "cv_mae": 0.37091169654379075,
-      "cv_ecart_type": 0.01589820296719594
+      "train_mae": 0.3495731965637637,
+      "cv_mae": 0.3709116965437907,
+      "cv_ecart_type": 0.0158982029671959
     },
     {
       "variante": "PV-DM",
       "dimensions": 20,
       "train_mae": 0.3485510722372845,
       "cv_mae": 0.3713271796541218,
-      "cv_ecart_type": 0.015035772781260594
+      "cv_ecart_type": 0.0150357727812605
     },
     {
       "variante": "PV-DM",
       "dimensions": 50,
       "train_mae": 0.3431441851142988,
       "cv_mae": 0.3720608189430644,
-      "cv_ecart_type": 0.016580015305557975
+      "cv_ecart_type": 0.0165800153055579
     },
     {
       "variante": "PV-DM",
       "dimensions": 100,
-      "train_mae": 0.33456999569298124,
-      "cv_mae": 0.38698935395027434,
-      "cv_ecart_type": 0.012443381942957358
+      "train_mae": 0.3345699956929812,
+      "cv_mae": 0.3869893539502743,
+      "cv_ecart_type": 0.0124433819429573
     },
     {
       "variante": "PV-DM",
       "dimensions": 150,
-      "train_mae": 0.32698910211486076,
-      "cv_mae": 0.40639500051792854,
-      "cv_ecart_type": 0.015065729350700692
+      "train_mae": 0.3269891021148607,
+      "cv_mae": 0.4063950005179285,
+      "cv_ecart_type": 0.0150657293507006
     },
     {
       "variante": "PV-DM",
       "dimensions": 200,
-      "train_mae": 0.31752492510877456,
-      "cv_mae": 0.44371544634989296,
-      "cv_ecart_type": 0.02422980694173475
+      "train_mae": 0.3175249251087745,
+      "cv_mae": 0.4437154463498929,
+      "cv_ecart_type": 0.0242298069417347
     },
     {
       "variante": "PV-DM",
       "dimensions": 300,
       "train_mae": 0.2974944921464731,
       "cv_mae": 0.6034361639819187,
-      "cv_ecart_type": 0.08286704588197916
+      "cv_ecart_type": 0.0828670458819791
     }
   ],
   "validation_croisee": {
@@ -262,16 +262,19 @@
     {
       "index": "M0",
       "MAE validation": 0.3683310017959206,
+      "R² validation": 0.5342979162071086,
       "MAE jeux avec texte": 0.3548681777500818
     },
     {
       "index": "M0 + a_un_article",
       "MAE validation": 0.36720124229920437,
+      "R² validation": 0.5372076899536947,
       "MAE jeux avec texte": 0.3547070386349298
     },
     {
       "index": "M2 (Doc2Vec)",
       "MAE validation": 0.36651136032832166,
+      "R² validation": 0.5402093043799889,
       "MAE jeux avec texte": 0.35465736779866736
     }
   ]
