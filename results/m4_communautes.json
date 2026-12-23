@@ -1,0 +1,220 @@
+{
+  "n_communautes": 163,
+  "modularite": 0.8678516528504007,
+  "modularite_liens_melanges": 0.7126277804339413,
+  "ari_20_graines": {
+    "moyenne": 0.9058046795106438,
+    "min": 0.851043793749776,
+    "max": 0.9867577803525919
+  },
+  "profils": [
+    {
+      "communauté": 1,
+      "nœuds": 98,
+      "jeux": 63,
+      "jeux d'entraînement": 38,
+      "note moyenne": 5.6,
+      "plus gros nœuds": "Hasbro, Monopoly, Milton Bradley, Scrabble, Parker Brothers"
+    },
+    {
+      "communauté": 2,
+      "nœuds": 91,
+      "jeux": 56,
+      "jeux d'entraînement": 41,
+      "note moyenne": 6.9,
+      "plus gros nœuds": "Warhammer 40,000 (Third Edition), Games Workshop, Descent: Journeys in the Dark, Magic: The Gathering, Cosmic Encounter"
+    },
+    {
+      "communauté": 3,
+      "nœuds": 82,
+      "jeux": 53,
+      "jeux d'entraînement": 40,
+      "note moyenne": 6.96,
+      "plus gros nœuds": "Risk, Risk (Revised Edition), Axis & Allies, Axis & Allies, Wizards of the Coast"
+    },
+    {
+      "communauté": 4,
+      "nœuds": 79,
+      "jeux": 66,
+      "jeux d'entraînement": 41,
+      "note moyenne": 6.9,
+      "plus gros nœuds": "Reiner Knizia, Ravensburger, Stefan Feld, Habermaass, Pegasus Spiele"
+    },
+    {
+      "communauté": 5,
+      "nœuds": 78,
+      "jeux": 57,
+      "jeux d'entraînement": 34,
+      "note moyenne": 6.81,
+      "plus gros nœuds": "Franckh-Kosmos, Klaus Teuber, Catan, Phil Walker-Harding, Antoine Bauza"
+    },
+    {
+      "communauté": 6,
+      "nœuds": 68,
+      "jeux": 47,
+      "jeux d'entraînement": 34,
+      "note moyenne": 6.86,
+      "plus gros nœuds": "Avalon Hill, Advanced Squad Leader, PanzerBlitz, Metagaming Concepts, Panzer Leader: Game of Tactical Warfare on the Western Front"
+    },
+    {
+      "communauté": 7,
+      "nœuds": 66,
+      "jeux": 44,
+      "jeux d'entraînement": 25,
+      "note moyenne": 6.78,
+      "plus gros nœuds": "Days of Wonder, Dominoes, Schmidt Spiele, Alan R. Moon, Bruno Cathala"
+    },
+    {
+      "communauté": 8,
+      "nœuds": 66,
+      "jeux": 44,
+      "jeux d'entraînement": 26,
+      "note moyenne": 6.39,
+      "plus gros nœuds": "Chess, Go, Backgammon, Checkers, Gigamic"
+    },
+    {
+      "communauté": 9,
+      "nœuds": 58,
+      "jeux": 40,
+      "jeux d'entraînement": 27,
+      "note moyenne": 7.3,
+      "plus gros nœuds": "Fantasy Flight Games, Eric M. Lang, Call of Cthulhu: The Card Game, Android: Netrunner, Christian T. Petersen"
+    },
+    {
+      "communauté": 10,
+      "nœuds": 57,
+      "jeux": 39,
+      "jeux d'entraînement": 27,
+      "note moyenne": 7.1,
+      "plus gros nœuds": "Hans im Glück, Carcassonne, Zoch Verlag, Space Cowboys, Hobby World"
+    },
+    {
+      "communauté": 11,
+      "nœuds": 52,
+      "jeux": 36,
+      "jeux d'entraînement": 18,
+      "note moyenne": 7.08,
+      "plus gros nœuds": "Amigo Spiele, Wolfgang Kramer, Michael Kiesling, White Goblin Games, Andreas Pelikan"
+    },
+    {
+      "communauté": 12,
+      "nœuds": 51,
+      "jeux": 30,
+      "jeux d'entraînement": 16,
+      "note moyenne": 7.13,
+      "plus gros nœuds": "GMT Games, Twilight Struggle, TSR, Commands & Colors: Ancients, Richard Borg"
+    },
+    {
+      "communauté": 13,
+      "nœuds": 41,
+      "jeux": 32,
+      "jeux d'entraînement": 20,
+      "note moyenne": 6.25,
+      "plus gros nœuds": "Bridge, Poker, Rummy, Mattel, Spades"
+    },
+    {
+      "communauté": 14,
+      "nœuds": 39,
+      "jeux": 27,
+      "jeux d'entraînement": 20,
+      "note moyenne": 7.59,
+      "plus gros nœuds": "Uwe Rosenberg, Feuerland Spiele, Iron Dragon, Mayfair Games, Jamey Stegmeier"
+    },
+    {
+      "communauté": 15,
+      "nœuds": 37,
+      "jeux": 25,
+      "jeux d'entraînement": 19,
+      "note moyenne": 7.0,
+      "plus gros nœuds": "Rio Grande Games, Friedemann Friese, 2F-Spiele, Kris Burm, LYNGK"
+    }
+  ],
+  "validation_croisee": {
+    "M0": {
+      "modele": "M0",
+      "algorithme": "LinearRegression()",
+      "n_variables": 90,
+      "reglage_retenu": "LinearRegression()",
+      "validation_croisee": "GroupKFold",
+      "cv_mae_moyenne": 0.37286878765720255,
+      "cv_mae_ecart_type": 0.014110216677342297,
+      "cv_mae_par_bloc": [
+        0.391793722619219,
+        0.3566888487594618,
+        0.37406694626832726,
+        0.3617528280489349,
+        0.38004159259006987
+      ],
+      "train_mae": 0.3556961908265672
+    },
+    "M0 + communautés": {
+      "modele": "M0 + communautés",
+      "algorithme": "LinearRegression()",
+      "n_variables": 103,
+      "reglage_retenu": "LinearRegression()",
+      "validation_croisee": "GroupKFold",
+      "cv_mae_moyenne": 0.3707264443795546,
+      "cv_mae_ecart_type": 0.014680476530810761,
+      "cv_mae_par_bloc": [
+        0.39006685742513636,
+        0.3546946166141841,
+        0.3800367394382766,
+        0.358729525778045,
+        0.37010448264213097
+      ],
+      "train_mae": 0.34945254314377205
+    },
+    "M4": {
+      "modele": "M4",
+      "algorithme": "LinearRegression()",
+      "n_variables": 96,
+      "reglage_retenu": "LinearRegression()",
+      "validation_croisee": "GroupKFold",
+      "cv_mae_moyenne": 0.3704148414333634,
+      "cv_mae_ecart_type": 0.013033060017107141,
+      "cv_mae_par_bloc": [
+        0.38527916078073254,
+        0.3524571537069027,
+        0.3778283154063705,
+        0.36226626532190337,
+        0.3742433119509079
+      ],
+      "train_mae": 0.35140605625315946
+    },
+    "M4 + communautés": {
+      "modele": "M4 + communautés",
+      "algorithme": "LinearRegression()",
+      "n_variables": 108,
+      "reglage_retenu": "LinearRegression()",
+      "validation_croisee": "GroupKFold",
+      "cv_mae_moyenne": 0.3717119565952588,
+      "cv_mae_ecart_type": 0.014245841702910312,
+      "cv_mae_par_bloc": [
+        0.3907401604172197,
+        0.356397275694538,
+        0.3799375390450405,
+        0.3595685596313349,
+        0.3719162481881609
+      ],
+      "train_mae": 0.3494035536549206
+    }
+  },
+  "gain_par_jeu": {
+    "M0 + communautés, contre M0": {
+      "n_jeux": 645,
+      "mae_reference": 0.412137470709625,
+      "mae_nouveau": 0.40715579452976525,
+      "gain_moyen": 0.0049816761798597165,
+      "ic95_bas": -0.0076734627940745585,
+      "ic95_haut": 0.01763681515379399
+    },
+    "M4 + communautés, contre M4": {
+      "n_jeux": 645,
+      "mae_reference": 0.4026068673084937,
+      "mae_nouveau": 0.4113382571840857,
+      "gain_moyen": -0.008731389875592004,
+      "ic95_bas": -0.018823404686914305,
+      "ic95_haut": 0.0013606249357302948
+    }
+  }
+}
