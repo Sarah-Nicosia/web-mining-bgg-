@@ -7,13 +7,13 @@
       "reglage_retenu": "LinearRegression()",
       "validation_croisee": "GroupKFold",
       "cv_mae_moyenne": 0.37286878765720255,
-      "cv_mae_ecart_type": 0.014110216677342297,
+      "cv_mae_ecart_type": 0.01411021667734227,
       "cv_mae_par_bloc": [
-        0.391793722619219,
-        0.3566888487594618,
-        0.37406694626832726,
-        0.3617528280489349,
-        0.38004159259006987
+        0.39179372261921896,
+        0.3566888487594617,
+        0.3740669462683273,
+        0.36175282804893494,
+        0.38004159259006975
       ],
       "train_mae": 0.3556961908265672
     },
@@ -24,43 +24,45 @@
       "reglage_retenu": "LinearRegression()",
       "validation_croisee": "GroupKFold",
       "cv_mae_moyenne": 0.3704148414333634,
-      "cv_mae_ecart_type": 0.013033060017107141,
+      "cv_mae_ecart_type": 0.013033060017107193,
       "cv_mae_par_bloc": [
-        0.38527916078073254,
-        0.3524571537069027,
-        0.3778283154063705,
-        0.36226626532190337,
-        0.3742433119509079
+        0.3852791607807326,
+        0.35245715370690267,
+        0.3778283154063706,
+        0.36226626532190326,
+        0.37424331195090776
       ],
-      "train_mae": 0.35140605625315946
+      "train_mae": 0.3514060562531594
     }
   },
   "gain_par_jeu": {
     "n_jeux": 645,
     "mae_reference": 0.412137470709625,
-    "mae_nouveau": 0.4026068673084937,
-    "gain_moyen": 0.009530603401131285,
-    "ic95_bas": -0.0008436630940250687,
-    "ic95_haut": 0.01990486989628764
+    "mae_nouveau": 0.40260686730849354,
+    "gain_moyen": 0.009530603401131444,
+    "ic95_bas": -0.0008436630940248987,
+    "ic95_haut": 0.019904869896287786
   },
   "validation": [
     {
       "modele": "M0",
-      "MAE validation": 0.36833100179592054,
-      "MAE jeux du graphe": 0.3357885029735775
+      "MAE validation": 0.3683310017959206,
+      "R² validation": 0.5342979162071086,
+      "MAE jeux du graphe": 0.33578850297357765
     },
     {
       "modele": "M4 (graphe)",
       "MAE validation": 0.3677054683252746,
-      "MAE jeux du graphe": 0.33731222276948863
+      "R² validation": 0.5372845524465175,
+      "MAE jeux du graphe": 0.3373122227694886
     }
   ],
   "coefficients": {
-    "graphe_present": 0.06743926412536877,
-    "graphe_centralite_degre": 0.03388921630805877,
-    "graphe_proximite": -0.15584906127705173,
-    "graphe_intermediarite": 0.0016263255121777218,
-    "graphe_pagerank": -0.01942257333738331,
-    "graphe_taille_composante": 0.1438975894079948
+    "graphe_present": 0.0674392641253688,
+    "graphe_centralite_degre": 0.03388921630805891,
+    "graphe_proximite": -0.15584906127705114,
+    "graphe_intermediarite": 0.0016263255121778258,
+    "graphe_pagerank": -0.019422573337383633,
+    "graphe_taille_composante": 0.14389758940799463
   }
 }
