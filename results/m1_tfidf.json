@@ -5,17 +5,17 @@
   "reglage_retenu": "LinearRegression()",
   "validation_croisee": "GroupKFold à 5 blocs : famille de noms, même article, textes presque identiques",
   "cv_mae_moyenne": 0.3667372181587437,
-  "cv_mae_ecart_type": 0.01723095298077866,
+  "cv_mae_ecart_type": 0.01723095298077856,
   "cv_mae_par_bloc": [
-    0.3937409423695957,
-    0.3467438691315864,
-    0.3665910062771968,
-    0.35911538179574753,
-    0.36749489121959217
+    0.3937409423695956,
+    0.3467438691315865,
+    0.3665910062771964,
+    0.35911538179574776,
+    0.3674948912195923
   ],
-  "train_mae": 0.3360483482206041,
-  "validation_mae": 0.3683019733741974,
-  "validation_r2": 0.5434352398265236,
+  "train_mae": 0.336048348220604,
+  "validation_mae": 0.3683019733741976,
+  "validation_r2": 0.5434352398265232,
   "texte": "description de février 2021, sans les phrases de succès (texte.charger_textes)",
   "min_df": 5,
   "max_df": 0.5,
@@ -38,13 +38,13 @@
       "reglage_retenu": "LinearRegression()",
       "validation_croisee": "GroupKFold",
       "cv_mae_moyenne": 0.37286878765720255,
-      "cv_mae_ecart_type": 0.014110216677342297,
+      "cv_mae_ecart_type": 0.01411021667734227,
       "cv_mae_par_bloc": [
-        0.391793722619219,
-        0.3566888487594618,
-        0.37406694626832726,
-        0.3617528280489349,
-        0.38004159259006987
+        0.39179372261921896,
+        0.3566888487594617,
+        0.3740669462683273,
+        0.36175282804893494,
+        0.38004159259006975
       ],
       "train_mae": 0.3556961908265672
     },
@@ -54,16 +54,16 @@
       "n_variables": 91,
       "reglage_retenu": "LinearRegression()",
       "validation_croisee": "GroupKFold",
-      "cv_mae_moyenne": 0.37111834296354695,
-      "cv_mae_ecart_type": 0.01403149055445774,
+      "cv_mae_moyenne": 0.371118342963547,
+      "cv_mae_ecart_type": 0.014031490554457775,
       "cv_mae_par_bloc": [
         0.39017214560289754,
-        0.3522225511490899,
-        0.374027294544966,
-        0.364375858165613,
-        0.37479386535516845
+        0.35222255114908985,
+        0.3740272945449661,
+        0.36437585816561296,
+        0.37479386535516857
       ],
-      "train_mae": 0.35326443050736084
+      "train_mae": 0.3532644305073609
     },
     "M1 (TF-IDF + PCA)": {
       "modele": "M1 (TF-IDF + PCA)",
@@ -72,15 +72,15 @@
       "reglage_retenu": "LinearRegression()",
       "validation_croisee": "GroupKFold",
       "cv_mae_moyenne": 0.3667372181587437,
-      "cv_mae_ecart_type": 0.01723095298077866,
+      "cv_mae_ecart_type": 0.01723095298077856,
       "cv_mae_par_bloc": [
-        0.3937409423695957,
-        0.3467438691315864,
-        0.3665910062771968,
-        0.35911538179574753,
-        0.36749489121959217
+        0.3937409423695956,
+        0.3467438691315865,
+        0.3665910062771964,
+        0.35911538179574776,
+        0.3674948912195923
       ],
-      "train_mae": 0.3360483482206041
+      "train_mae": 0.336048348220604
     },
     "M0 + a_un_article (Ridge)": {
       "modele": "M0 + a_un_article (Ridge)",
@@ -88,16 +88,16 @@
       "n_variables": 91,
       "reglage_retenu": "Ridge(alpha=0.01)",
       "validation_croisee": "GroupKFold",
-      "cv_mae_moyenne": 0.37111837770727185,
-      "cv_mae_ecart_type": 0.0140316310604166,
+      "cv_mae_moyenne": 0.37111837770727196,
+      "cv_mae_ecart_type": 0.014031631060416607,
       "cv_mae_par_bloc": [
-        0.3901722307236929,
+        0.39017223072369284,
         0.3522224820412096,
-        0.37402729754356434,
-        0.36437543766872493,
-        0.3747944405591677
+        0.37402729754356456,
+        0.3643754376687249,
+        0.37479444055916783
       ],
-      "train_mae": 0.35326452488855153
+      "train_mae": 0.35326452488855165
     },
     "M1 (Ridge, TF-IDF complet)": {
       "modele": "M1 (Ridge, TF-IDF complet)",
@@ -105,16 +105,16 @@
       "n_variables": 3572,
       "reglage_retenu": "Ridge(alpha=1)",
       "validation_croisee": "GroupKFold",
-      "cv_mae_moyenne": 0.36493883182175335,
-      "cv_mae_ecart_type": 0.015795059002238803,
+      "cv_mae_moyenne": 0.3649401827196986,
+      "cv_mae_ecart_type": 0.01579639756014749,
       "cv_mae_par_bloc": [
-        0.38877586693387417,
-        0.3447786493176414,
-        0.3644866484380938,
-        0.3603352902303187,
-        0.3663177041888386
+        0.388779098349038,
+        0.34477874368637884,
+        0.3644850876256465,
+        0.36033498141269127,
+        0.3663230025247382
       ],
-      "train_mae": 0.3145838588374827
+      "train_mae": 0.3145843632089043
     }
   },
   "comparaison_par_jeu": [
@@ -123,90 +123,90 @@
       "jeux": "avec texte",
       "n_jeux": 501,
       "mae_reference": 0.4447178525327574,
-      "mae_nouveau": 0.4414925617689756,
-      "gain_moyen": 0.003225290763781822,
-      "ic95_bas": -0.01803906570701067,
-      "ic95_haut": 0.02448964723457431
+      "mae_nouveau": 0.4414925617689758,
+      "gain_moyen": 0.003225290763781675,
+      "ic95_bas": -0.018039065707010873,
+      "ic95_haut": 0.024489647234574224
     },
     {
       "comparaison": "M1 (TF-IDF + PCA) contre M0",
       "jeux": "sans texte",
       "n_jeux": 2249,
       "mae_reference": 0.35686328232031816,
-      "mae_nouveau": 0.3500842936817645,
-      "gain_moyen": 0.006778988638553621,
-      "ic95_bas": 0.004091110187961194,
-      "ic95_haut": 0.009466867089146049
+      "mae_nouveau": 0.35008429368176447,
+      "gain_moyen": 0.006778988638553668,
+      "ic95_bas": 0.004091110187961235,
+      "ic95_haut": 0.0094668670891461
     },
     {
       "comparaison": "M1 (TF-IDF + PCA) contre M0",
       "jeux": "tous",
       "n_jeux": 2750,
-      "mae_reference": 0.37286878765720255,
+      "mae_reference": 0.3728687876572026,
       "mae_nouveau": 0.3667372181587437,
-      "gain_moyen": 0.006131569498458831,
-      "ic95_bas": 0.0017263357216458289,
-      "ic95_haut": 0.010536803275271834
+      "gain_moyen": 0.0061315694984588436,
+      "ic95_bas": 0.0017263357216458323,
+      "ic95_haut": 0.010536803275271855
     },
     {
       "comparaison": "M1 (TF-IDF + PCA) contre M0 + a_un_article",
       "jeux": "avec texte",
       "n_jeux": 501,
-      "mae_reference": 0.4392657080031224,
-      "mae_nouveau": 0.4414925617689756,
-      "gain_moyen": -0.0022268537658532224,
-      "ic95_bas": -0.023329127757730335,
-      "ic95_haut": 0.01887542022602389
+      "mae_reference": 0.4392657080031223,
+      "mae_nouveau": 0.4414925617689758,
+      "gain_moyen": -0.002226853765853417,
+      "ic95_bas": -0.023329127757730574,
+      "ic95_haut": 0.018875420226023742
     },
     {
       "comparaison": "M1 (TF-IDF + PCA) contre M0 + a_un_article",
       "jeux": "sans texte",
       "n_jeux": 2249,
-      "mae_reference": 0.3559374492842108,
-      "mae_nouveau": 0.3500842936817645,
-      "gain_moyen": 0.005853155602446189,
-      "ic95_bas": 0.0035051872068864705,
-      "ic95_haut": 0.008201123998005908
+      "mae_reference": 0.3559374492842107,
+      "mae_nouveau": 0.35008429368176447,
+      "gain_moyen": 0.005853155602446232,
+      "ic95_bas": 0.003505187206886514,
+      "ic95_haut": 0.00820112399800595
     },
     {
       "comparaison": "M1 (TF-IDF + PCA) contre M0 + a_un_article",
       "jeux": "tous",
       "n_jeux": 2750,
-      "mae_reference": 0.371118342963547,
+      "mae_reference": 0.37111834296354695,
       "mae_nouveau": 0.3667372181587437,
-      "gain_moyen": 0.004381124804803279,
-      "ic95_bas": 0.00019538766284842024,
-      "ic95_haut": 0.008566861946758137
+      "gain_moyen": 0.004381124804803278,
+      "ic95_bas": 0.0001953876628484107,
+      "ic95_haut": 0.008566861946758146
     },
     {
       "comparaison": "M1 (Ridge, TF-IDF complet) contre M0 + a_un_article (Ridge)",
       "jeux": "avec texte",
       "n_jeux": 501,
-      "mae_reference": 0.4392652056094189,
-      "mae_nouveau": 0.4304434516645733,
-      "gain_moyen": 0.008821753944845625,
-      "ic95_bas": -0.007816198377435442,
-      "ic95_haut": 0.025459706267126694
+      "mae_reference": 0.439265205609419,
+      "mae_nouveau": 0.43044697575757157,
+      "gain_moyen": 0.008818229851847449,
+      "ic95_bas": -0.007820223161362832,
+      "ic95_haut": 0.025456682865057728
     },
     {
       "comparaison": "M1 (Ridge, TF-IDF complet) contre M0 + a_un_article (Ridge)",
       "jeux": "sans texte",
       "n_jeux": 2249,
-      "mae_reference": 0.3559376036837167,
-      "mae_nouveau": 0.35034665105641194,
-      "gain_moyen": 0.005590952627304776,
-      "ic95_bas": 0.0036298724430086624,
-      "ic95_haut": 0.007552032811600891
+      "mae_reference": 0.35593760368371674,
+      "mae_nouveau": 0.3503475178410972,
+      "gain_moyen": 0.005590085842619485,
+      "ic95_bas": 0.003628847656542692,
+      "ic95_haut": 0.007551324028696279
     },
     {
       "comparaison": "M1 (Ridge, TF-IDF complet) contre M0 + a_un_article (Ridge)",
       "jeux": "tous",
       "n_jeux": 2750,
       "mae_reference": 0.3711183777072719,
-      "mae_nouveau": 0.3649388318217533,
-      "gain_moyen": 0.006179545885518581,
-      "ic95_bas": 0.0028288929461866195,
-      "ic95_haut": 0.009530198824850542
+      "mae_nouveau": 0.3649401827196986,
+      "gain_moyen": 0.006178194987573381,
+      "ic95_bas": 0.0028274265973949175,
+      "ic95_haut": 0.009528963377751845
     }
   ],
   "variantes_du_texte": [
@@ -215,223 +215,218 @@
       "modèle": "M1 (TF-IDF + PCA)",
       "jeux": "avec texte",
       "n_jeux": 501,
-      "mae_reference": 0.4392657080031224,
-      "mae_nouveau": 0.4404904731603021,
-      "gain_moyen": -0.001224765157179706,
-      "ic95_bas": -0.022503448581036253,
-      "ic95_haut": 0.02005391826667684
+      "mae_reference": 0.4392657080031223,
+      "mae_nouveau": 0.4404904731603026,
+      "gain_moyen": -0.0012247651571803263,
+      "ic95_bas": -0.02250344858103692,
+      "ic95_haut": 0.020053918266676265
     },
     {
       "texte": "(a) description complète",
       "modèle": "M1 (TF-IDF + PCA)",
       "jeux": "sans texte",
       "n_jeux": 2249,
-      "mae_reference": 0.3559374492842108,
+      "mae_reference": 0.3559374492842107,
       "mae_nouveau": 0.3504685424602453,
-      "gain_moyen": 0.005468906823965488,
-      "ic95_bas": 0.003123417156169644,
-      "ic95_haut": 0.00781439649176133
+      "gain_moyen": 0.005468906823965476,
+      "ic95_bas": 0.003123417156169623,
+      "ic95_haut": 0.007814396491761327
     },
     {
       "texte": "(a) description complète",
       "modèle": "M1 (Ridge, TF-IDF complet)",
       "jeux": "avec texte",
       "n_jeux": 501,
-      "mae_reference": 0.4392652056094189,
-      "mae_nouveau": 0.4287844825744348,
-      "gain_moyen": 0.010480723034984141,
-      "ic95_bas": -0.0061924837507794615,
-      "ic95_haut": 0.027153929820747744
+      "mae_reference": 0.439265205609419,
+      "mae_nouveau": 0.42878573439914086,
+      "gain_moyen": 0.010479471210278141,
+      "ic95_bas": -0.006194034730513396,
+      "ic95_haut": 0.02715297715106968
     },
     {
       "texte": "(a) description complète",
       "modèle": "M1 (Ridge, TF-IDF complet)",
       "jeux": "sans texte",
       "n_jeux": 2249,
-      "mae_reference": 0.3559376036837167,
-      "mae_nouveau": 0.3503990286808008,
-      "gain_moyen": 0.005538575002915918,
-      "ic95_bas": 0.0035684319428125294,
-      "ic95_haut": 0.007508718063019306
+      "mae_reference": 0.35593760368371674,
+      "mae_nouveau": 0.35039826215282077,
+      "gain_moyen": 0.005539341530895883,
+      "ic95_bas": 0.003569156353169771,
+      "ic95_haut": 0.007509526708621995
     },
     {
       "texte": "(b) sans les phrases de succès (retenu)",
       "modèle": "M1 (TF-IDF + PCA)",
       "jeux": "avec texte",
       "n_jeux": 501,
-      "mae_reference": 0.4392657080031224,
-      "mae_nouveau": 0.4414925617689756,
-      "gain_moyen": -0.0022268537658532224,
-      "ic95_bas": -0.023329127757730335,
-      "ic95_haut": 0.01887542022602389
+      "mae_reference": 0.4392657080031223,
+      "mae_nouveau": 0.4414925617689758,
+      "gain_moyen": -0.002226853765853417,
+      "ic95_bas": -0.023329127757730574,
+      "ic95_haut": 0.018875420226023742
     },
     {
       "texte": "(b) sans les phrases de succès (retenu)",
       "modèle": "M1 (TF-IDF + PCA)",
       "jeux": "sans texte",
       "n_jeux": 2249,
-      "mae_reference": 0.3559374492842108,
-      "mae_nouveau": 0.3500842936817645,
-      "gain_moyen": 0.005853155602446189,
-      "ic95_bas": 0.0035051872068864705,
-      "ic95_haut": 0.008201123998005908
+      "mae_reference": 0.3559374492842107,
+      "mae_nouveau": 0.35008429368176447,
+      "gain_moyen": 0.005853155602446232,
+      "ic95_bas": 0.003505187206886514,
+      "ic95_haut": 0.00820112399800595
     },
     {
       "texte": "(b) sans les phrases de succès (retenu)",
       "modèle": "M1 (Ridge, TF-IDF complet)",
       "jeux": "avec texte",
       "n_jeux": 501,
-      "mae_reference": 0.4392652056094189,
-      "mae_nouveau": 0.4304434516645733,
-      "gain_moyen": 0.008821753944845625,
-      "ic95_bas": -0.007816198377435442,
-      "ic95_haut": 0.025459706267126694
+      "mae_reference": 0.439265205609419,
+      "mae_nouveau": 0.43044697575757157,
+      "gain_moyen": 0.008818229851847449,
+      "ic95_bas": -0.007820223161362832,
+      "ic95_haut": 0.025456682865057728
     },
     {
       "texte": "(b) sans les phrases de succès (retenu)",
       "modèle": "M1 (Ridge, TF-IDF complet)",
       "jeux": "sans texte",
       "n_jeux": 2249,
-      "mae_reference": 0.3559376036837167,
-      "mae_nouveau": 0.35034665105641194,
-      "gain_moyen": 0.005590952627304776,
-      "ic95_bas": 0.0036298724430086624,
-      "ic95_haut": 0.007552032811600891
+      "mae_reference": 0.35593760368371674,
+      "mae_nouveau": 0.3503475178410972,
+      "gain_moyen": 0.005590085842619485,
+      "ic95_bas": 0.003628847656542692,
+      "ic95_haut": 0.007551324028696279
     },
     {
       "texte": "(c) contrôle positif : + réception",
       "modèle": "M1 (TF-IDF + PCA)",
       "jeux": "avec texte",
       "n_jeux": 501,
-      "mae_reference": 0.4392657080031224,
-      "mae_nouveau": 0.44039486206347705,
-      "gain_moyen": -0.0011291540603546699,
-      "ic95_bas": -0.020756187875165266,
-      "ic95_haut": 0.018497879754455927
+      "mae_reference": 0.4392657080031223,
+      "mae_nouveau": 0.44039486206347744,
+      "gain_moyen": -0.0011291540603550953,
+      "ic95_bas": -0.02075618787516564,
+      "ic95_haut": 0.018497879754455448
     },
     {
       "texte": "(c) contrôle positif : + réception",
       "modèle": "M1 (TF-IDF + PCA)",
       "jeux": "sans texte",
       "n_jeux": 2249,
-      "mae_reference": 0.3559374492842108,
+      "mae_reference": 0.3559374492842107,
       "mae_nouveau": 0.3504922039807742,
-      "gain_moyen": 0.005445245303436519,
-      "ic95_bas": 0.0030491952269566607,
-      "ic95_haut": 0.007841295379916376
+      "gain_moyen": 0.005445245303436521,
+      "ic95_bas": 0.003049195226956658,
+      "ic95_haut": 0.007841295379916385
     },
     {
       "texte": "(c) contrôle positif : + réception",
       "modèle": "M1 (Ridge, TF-IDF complet)",
       "jeux": "avec texte",
       "n_jeux": 501,
-      "mae_reference": 0.4392652056094189,
-      "mae_nouveau": 0.4270076793963542,
-      "gain_moyen": 0.012257526213064753,
-      "ic95_bas": -0.003767572126513274,
-      "ic95_haut": 0.028282624552642778
+      "mae_reference": 0.439265205609419,
+      "mae_nouveau": 0.42701259726935403,
+      "gain_moyen": 0.012252608340064988,
+      "ic95_bas": -0.0037723444733910316,
+      "ic95_haut": 0.028277561153521008
     },
     {
       "texte": "(c) contrôle positif : + réception",
       "modèle": "M1 (Ridge, TF-IDF complet)",
       "jeux": "sans texte",
       "n_jeux": 2249,
-      "mae_reference": 0.3559376036837167,
-      "mae_nouveau": 0.35042821919236616,
-      "gain_moyen": 0.005509384491350581,
-      "ic95_bas": 0.0035338907288515104,
-      "ic95_haut": 0.007484878253849652
+      "mae_reference": 0.35593760368371674,
+      "mae_nouveau": 0.3504281332408793,
+      "gain_moyen": 0.0055094704428374185,
+      "ic95_bas": 0.003533893258453489,
+      "ic95_haut": 0.007485047627221348
     },
     {
       "texte": "(d) contrôle négatif : textes mélangés",
       "modèle": "M1 (TF-IDF + PCA)",
       "jeux": "avec texte",
       "n_jeux": 501,
-      "mae_reference": 0.4392657080031224,
-      "mae_nouveau": 0.48359676021504744,
-      "gain_moyen": -0.04433105221192501,
-      "ic95_bas": -0.05753953935588601,
-      "ic95_haut": -0.031122565067964007
+      "mae_reference": 0.4392657080031223,
+      "mae_nouveau": 0.48359676021504727,
+      "gain_moyen": -0.044331052211924925,
+      "ic95_bas": -0.057539539355885974,
+      "ic95_haut": -0.03112256506796388
     },
     {
       "texte": "(d) contrôle négatif : textes mélangés",
       "modèle": "M1 (TF-IDF + PCA)",
       "jeux": "sans texte",
       "n_jeux": 2249,
-      "mae_reference": 0.3559374492842108,
-      "mae_nouveau": 0.35382478297720316,
-      "gain_moyen": 0.0021126663070076316,
-      "ic95_bas": 0.0007636330492066764,
-      "ic95_haut": 0.0034616995648085866
+      "mae_reference": 0.3559374492842107,
+      "mae_nouveau": 0.3538247829772032,
+      "gain_moyen": 0.002112666307007524,
+      "ic95_bas": 0.0007636330492065604,
+      "ic95_haut": 0.0034616995648084877
     },
     {
       "texte": "(d) contrôle négatif : textes mélangés",
       "modèle": "M1 (Ridge, TF-IDF complet)",
       "jeux": "avec texte",
       "n_jeux": 501,
-      "mae_reference": 0.4392652056094189,
-      "mae_nouveau": 0.4725327316159449,
-      "gain_moyen": -0.033267526006525903,
-      "ic95_bas": -0.04618936683432692,
-      "ic95_haut": -0.020345685178724884
+      "mae_reference": 0.439265205609419,
+      "mae_nouveau": 0.4725354195803211,
+      "gain_moyen": -0.03327021397090202,
+      "ic95_bas": -0.046192534154151324,
+      "ic95_haut": -0.02034789378765271
     },
     {
       "texte": "(d) contrôle négatif : textes mélangés",
       "modèle": "M1 (Ridge, TF-IDF complet)",
       "jeux": "sans texte",
       "n_jeux": 2249,
-      "mae_reference": 0.3559376036837167,
-      "mae_nouveau": 0.3524650560385312,
-      "gain_moyen": 0.0034725476451855286,
-      "ic95_bas": 0.002129559368748973,
-      "ic95_haut": 0.004815535921622084
+      "mae_reference": 0.35593760368371674,
+      "mae_nouveau": 0.3524623459992553,
+      "gain_moyen": 0.003475257684461416,
+      "ic95_bas": 0.0021321271691964964,
+      "ic95_haut": 0.004818388199726336
     }
   ],
   "validation_finale": [
     {
       "modèle": "M0",
-      "validation_mae": 0.36833100179592054,
+      "validation_mae": 0.3683310017959206,
       "validation_r2": 0.5342979162071086,
-      "mae_avec_texte": 0.3548681777500815,
-      "mae_sans_texte": 0.37112785608713367,
-      "mae_sans_reeditions_croisees": 0.36858691351072337,
-      "mae_avec_texte_sans_reeditions": 0.3562513974132789
+      "mae_avec_texte": 0.3548681777500818,
+      "mae_sans_texte": 0.3711278560871336,
+      "mae_sans_reeditions_croisees": 0.3685869135107234
     },
     {
       "modèle": "M0 + a_un_article",
-      "validation_mae": 0.3672012422992043,
-      "validation_r2": 0.5372076899536951,
-      "mae_avec_texte": 0.3547070386349296,
+      "validation_mae": 0.36720124229920437,
+      "validation_r2": 0.5372076899536947,
+      "mae_avec_texte": 0.3547070386349298,
       "mae_sans_texte": 0.3697968691167825,
-      "mae_sans_reeditions_croisees": 0.3675541635169128,
-      "mae_avec_texte_sans_reeditions": 0.3566664987243829
+      "mae_sans_reeditions_croisees": 0.3675541635169129
     },
     {
       "modèle": "M1 (TF-IDF + PCA)",
-      "validation_mae": 0.3683019733741974,
-      "validation_r2": 0.5434352398265236,
-      "mae_avec_texte": 0.36867159767128105,
-      "mae_sans_texte": 0.36822518522797226,
-      "mae_sans_reeditions_croisees": 0.3683460733022318,
-      "mae_avec_texte_sans_reeditions": 0.36893294873966265
+      "validation_mae": 0.3683019733741976,
+      "validation_r2": 0.5434352398265232,
+      "mae_avec_texte": 0.368671597671282,
+      "mae_sans_texte": 0.3682251852279723,
+      "mae_sans_reeditions_croisees": 0.368346073302232
     },
     {
       "modèle": "M0 + a_un_article (Ridge)",
-      "validation_mae": 0.3672014869646596,
-      "validation_r2": 0.5372073737858456,
-      "mae_avec_texte": 0.3547079165639068,
+      "validation_mae": 0.3672014869646595,
+      "validation_r2": 0.5372073737858457,
+      "mae_avec_texte": 0.3547079165639063,
       "mae_sans_texte": 0.3697969822239709,
-      "mae_sans_reeditions_croisees": 0.3675543928711084,
-      "mae_avec_texte_sans_reeditions": 0.35666729242302403
+      "mae_sans_reeditions_croisees": 0.36755439287110836
     },
     {
       "modèle": "M1 (Ridge, TF-IDF complet)",
-      "validation_mae": 0.3633922835277175,
-      "validation_r2": 0.5450497999908701,
-      "mae_avec_texte": 0.3422058739159755,
-      "mae_sans_texte": 0.3677936855245232,
-      "mae_sans_reeditions_croisees": 0.3639180018906154,
-      "mae_avec_texte_sans_reeditions": 0.34510271724053326
+      "validation_mae": 0.3633901890956645,
+      "validation_r2": 0.5450559173883809,
+      "mae_avec_texte": 0.34219789800942774,
+      "mae_sans_texte": 0.36779281294808697,
+      "mae_sans_reeditions_croisees": 0.36391587939350994
     }
   ]
 }
