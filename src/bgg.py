@@ -12,6 +12,8 @@ Le scénario de prédiction (notebook 01, étape 4)
 On prédit la note d'un jeu DÉJÀ CONNU sur BoardGameGeek en février 2021
 (au moins 500 votes), à partir de ce qui décrit le jeu : les colonnes Kaggle
 et ce qu'en disait le web À LA MÊME DATE (articles Wikipedia datés, notebook 02).
+Une exception : Wikidata, qui relie les jeux à leur article et donne une partie des
+auteurs et des éditeurs, date de décembre 2026 (limite mesurée au 04b, étape 5).
 Les colonnes qui mesurent le succès du jeu (rang, nombre de votes, de
 possesseurs) restent exclues.
 
@@ -31,14 +33,19 @@ Le protocole suit le cours de Data Science (MLSMM2151, chapitres 4 à 8) :
 
 Le modèle de base suit l'ordre conseillé au chapitre 6 du cours : la baseline
 (la médiane), un modèle linéaire (simple et lisible), puis XGBoost (le meilleur
-modèle tabulaire). M0 est mesuré avec les deux, et chaque modèle enrichi est
-comparé à M0 avec le MÊME algorithme.
+modèle tabulaire). M0 est la régression linéaire. Random Forest et XGBoost sont
+mesurés seulement au notebook 01 (étape 9) : ils se trompent moins, mais on veut
+savoir ce que le web apporte, pas trouver le meilleur algorithme. Les modèles
+enrichis (M1 à M4) sont donc linéaires eux aussi (régression linéaire ou Ridge), et
+chacun est comparé à une référence du MÊME type.
 
 Deux interfaces coexistent :
-- la nouvelle (creer_pipeline, entrainer_et_valider avec `groupes`) : un seul
-  pipeline qui part de la table brute (notebooks 01 et 03a) ;
-- l'ancienne (BaselineFeatures, preparer_m0, ajouter_variables), gardée pour
-  que le notebook 03b continue de tourner. Voir la note en bas de fichier.
+- la nouvelle (creer_preparation, creer_pipeline, entrainer_et_valider avec
+  `groupes`) : un seul pipeline qui part de la table brute. Tous les modèles
+  l'utilisent (notebooks 01, 03a, 03b, 03c, 04b, 04c et 05) ;
+- l'ancienne (creer_modele, BaselineFeatures, preparer_m0, ajouter_variables) :
+  plus aucun modèle ne l'utilise. Seul le 02b appelle encore preparer_m0, pour
+  relire les jeux d'entraînement. Voir la note en bas de fichier.
 """
 
 import re
@@ -94,7 +101,8 @@ TARGET = "rating_average"
 # La RMSE et le R² sont donnés à côté, jamais à sa place.
 SCORING = "neg_mean_absolute_error"
 
-# Le modèle linéaire de référence (lisible) ; "xgboost" est l'autre référence (notebook 01)
+# L'algorithme de M0 : une régression linéaire (lisible). "random_forest" et "xgboost" ne
+# servent qu'à la comparaison du notebook 01 (étape 9)
 MODELE = "regression_lineaire"
 
 # Colonnes retirées : elles découlent des votes des membres de BGG
@@ -718,14 +726,13 @@ def lire_configuration_m0(dossier_results):
 
 
 # --------------------------------------------------------------------------
-# 5. Ancienne interface (gardée pour le notebook 03b)
+# 5. Ancienne interface (gardée pour le notebook 02b)
 # --------------------------------------------------------------------------
-# Le notebook 03b (Doc2Vec) appelle encore preparer_m0, entrainer_et_valider avec des
-# colonnes déjà préparées, et ajouter_variables. Ces fonctions restent disponibles et
-# profitent des corrections (nettoyage, découpage par groupes, écart-type corrigé), mais
-# la liste des mécaniques y est apprise une fois sur tout l'entraînement, hors du
-# pipeline. Pour suivre le cours jusqu'au bout, le 03b devra passer à creer_pipeline
-# (voir le notebook 03a) et donner groupes=blocs["train"]["groupe"].
+# Plus aucun modèle ne passe par ici : tous utilisent le pipeline de la section 3.
+# Seul le notebook 02b (étape 5) appelle encore preparer_m0, pour relire les jeux
+# d'entraînement. Ces fonctions profitent des corrections (nettoyage, découpage par
+# groupes, écart-type corrigé), mais la liste des mécaniques y est apprise une fois sur
+# tout l'entraînement, hors du pipeline : elles ne servent donc plus à mesurer un modèle.
 def creer_modele(nom=MODELE):
     """Ancienne interface : un modèle pour des variables DÉJÀ préparées (BaselineFeatures).
 

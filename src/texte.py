@@ -9,13 +9,13 @@ On suit exactement les quatre étapes de l'exercice 6 du cours de Web Mining :
 4. tout enchaîner dans une seule fonction, `preprocess`.
 
 Avant le prétraitement, on retire de la description les phrases qui parlent du
-SUCCÈS du jeu (prix, nominations, ventes, BoardGameGeek) : c'est la décision du
-notebook 02b (étape 5). Elles décrivent le succès du jeu et non le jeu, ce que notre
-scénario exclut (comme le nombre de votes) ; une mention du classement BoardGameGeek
-est même une fuite, car ce classement est calculé à partir des notes.
+SUCCÈS du jeu : prix, nominations, ventes, critiques, popularité, BoardGameGeek
+(notebook 02b, étape 3.2). Elles décrivent le succès du jeu et non le jeu, ce que
+notre scénario exclut (comme le nombre de votes) ; une mention du classement
+BoardGameGeek est même une fuite, car ce classement est calculé à partir des notes.
 
-BERT (personne C) n'utilise PAS ce prétraitement : il lit le texte brut,
-car il a besoin des phrases complètes pour comprendre le contexte.
+BERT (personne C) n'utilise PAS ces quatre étapes : il lit des phrases entières,
+car il a besoin du contexte. Les phrases de succès sont retirées pour lui aussi.
 
 Les 17 articles qui ne portent pas sur le jeu (wiki.ARTICLES_HORS_SUJET,
 vérification à la main du notebook 02) reçoivent un texte vide.
@@ -43,14 +43,13 @@ for ressource, chemin in [("punkt", "tokenizers/punkt"), ("punkt_tab", "tokenize
 STOPWORDS = set(stopwords.words("english"))
 stemmer = PorterStemmer()
 
-# Phrases qui annoncent le succès du jeu. La liste élargit la liste stricte du 02b
-# (Spiel des Jahres, nominated, BoardGameGeek, best-selling, acclaimed) : autres prix,
-# « award(s) », ventes et exemplaires vendus, critiques (« reviews », « praised »,
-# « critics ») et popularité (« popular », « popularity », « the success of »).
-# Elle retire aussi des phrases de règles ou d'histoire (« award points », « a popular
+# Phrases qui annoncent le succès du jeu : prix et nominations (Spiel des Jahres,
+# « award(s) », « nominated »...), ventes et exemplaires vendus, critiques (« reviews »,
+# « praised », « critics »), popularité (« popular », « popularity », « the success
+# of ») et BoardGameGeek. Le notebook 02b (étape 3.2) compte les phrases retirées.
+# La liste retire aussi des phrases de règles ou d'histoire (« award points », « a popular
 # variant ») : c'est accepté, car une phrase retirée à tort enlève un peu de texte
-# sans créer de fuite. Sa précision et son rappel sont mesurés au 02b (étapes 5.6 et
-# 5.7), et cette lecture a conduit à deux corrections :
+# sans créer de fuite. En lisant des phrases à la main, on a fait deux corrections :
 # - « \bnominat » (début de mot) : sans la limite de mot, le motif attrapait aussi
 #   « denominations » (les billets du Monopoly...) ;
 # - les critiques, la popularité, « sales » et l'Essen Feather ont été ajoutés : c'était
