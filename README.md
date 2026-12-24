@@ -72,7 +72,7 @@ A, B et C désignent les trois membres du groupe.
 
 **Sur un PC** : `pip install -r requirements.txt`, puis lancer les notebooks depuis le dossier `notebooks/` ; les données sont écrites dans `data/`.
 
-**Versions** : le code tourne avec Python 3.11 à 3.13 et scikit-learn 1.4 à 1.10. Jusqu'à scikit-learn 1.8, `GroupKFold` ne forme pas toujours les mêmes blocs de validation croisée (son tri des groupes n'est pas stable) : `bgg.BlocsParGroupes` reprend le calcul de la 1.9 et donne les mêmes blocs avec toutes les versions. Pour obtenir exactement les mêmes chiffres, il reste prudent d'avoir les mêmes versions. Les versions à installer sont dans `requirements.txt`.
+**Versions** : le code tourne avec Python 3.12 ou 3.13 et scikit-learn 1.4 à 1.10. Jusqu'à scikit-learn 1.8, `GroupKFold` ne forme pas toujours les mêmes blocs de validation croisée (son tri des groupes n'est pas stable) : `bgg.BlocsParGroupes` reprend le calcul de la 1.9 et donne les mêmes blocs avec toutes les versions. Pour obtenir exactement les mêmes chiffres, il reste prudent d'avoir les mêmes versions. Les versions à installer sont dans `requirements.txt`.
 
 Les notebooks 02 et 02c s'identifient auprès de Wikimedia avec l'URL de ce dépôt (`HEADERS`, dans `src/wiki.py`) : il n'y a rien à configurer, et aucune adresse personnelle ne doit être écrite dans le dépôt.
 
