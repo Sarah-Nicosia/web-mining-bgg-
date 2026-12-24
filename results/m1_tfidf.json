@@ -394,7 +394,7 @@
       "validation_r2": 0.5342979162071086,
       "mae_avec_texte": 0.3548681777500818,
       "mae_sans_texte": 0.3711278560871336,
-      "mae_sans_reeditions_croisees": 0.3685869135107234
+      "mae_avec_texte_sans_reeditions": 0.3562513974132791
     },
     {
       "modèle": "M0 + a_un_article",
@@ -402,7 +402,7 @@
       "validation_r2": 0.5372076899536947,
       "mae_avec_texte": 0.3547070386349298,
       "mae_sans_texte": 0.3697968691167825,
-      "mae_sans_reeditions_croisees": 0.3675541635169129
+      "mae_avec_texte_sans_reeditions": 0.3566664987243831
     },
     {
       "modèle": "M1 (TF-IDF + PCA)",
@@ -410,7 +410,7 @@
       "validation_r2": 0.5434352398265232,
       "mae_avec_texte": 0.368671597671282,
       "mae_sans_texte": 0.3682251852279723,
-      "mae_sans_reeditions_croisees": 0.368346073302232
+      "mae_avec_texte_sans_reeditions": 0.36893294873966354
     },
     {
       "modèle": "M0 + a_un_article (Ridge)",
@@ -418,7 +418,7 @@
       "validation_r2": 0.5372073737858457,
       "mae_avec_texte": 0.3547079165639063,
       "mae_sans_texte": 0.3697969822239709,
-      "mae_sans_reeditions_croisees": 0.36755439287110836
+      "mae_avec_texte_sans_reeditions": 0.35666729242302364
     },
     {
       "modèle": "M1 (Ridge, TF-IDF complet)",
@@ -426,7 +426,7 @@
       "validation_r2": 0.5450559173883809,
       "mae_avec_texte": 0.34219789800942774,
       "mae_sans_texte": 0.36779281294808697,
-      "mae_sans_reeditions_croisees": 0.36391587939350994
+      "mae_avec_texte_sans_reeditions": 0.3450945267524865
     }
   ]
 }
